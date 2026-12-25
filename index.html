@@ -101,7 +101,7 @@ correct:"Correct!",wrong:"Not quite.",answerWas:"The answer is",almost:"Almost! 
 matchTitle:"Match the words",colTitle:"Which word fits?",gapTitle:"Fill the gap",typeTitle:"Type the word",formHint:"You may need to change the word a little (for example, add -s or -ed).",typeHint:"First letter and number of letters",
 doneTitle:"Well done! You finished today.",doneText:"Come back tomorrow for new words and reviews.",soonText:"Some words come back in {n} min.",practiceNow:"Review them now",home:"Home",
 pauseNew:"You have a lot of words to review, so there are no new words until you review them.",
-quota:"New words each day",maxRev:"Most reviews each day",order:"Which words first?",orderG:"Everyday words first",orderA:"Academic (IELTS) words first",
+quota:"New words each day",maxRev:"Reviews each day (most)",planTitle:"Your daily plan",planQuotaHint:"10 is a good number for most people. The most useful words always come first.",carryNote:"If you have more reviews than this, the rest move to the next day. Nothing is lost.",planLater:"You can change this later in Settings.",planStart:"Save and start",carryToday:"You reached your review limit for today. {n} words will come tomorrow.",
 save:"Save my progress (file)",load:"Load my progress (file)",saveNote:"Your progress saves on this phone automatically. Always open the site in the same browser. If you change phone or browser, tap “Save my progress”, then open the site on the new phone and tap “Load my progress”.",
 backupNudge:"Save a copy of your progress once a week:",loaded:"Your progress is back.",loadBad:"This file is not a progress file, or it is broken.",loadConfirm:"This will replace your progress now. Continue?",
 triage:"Check the words you know",triageIntro:"Words you don’t know will go to your study list.",triageLeft:"Left",triageNone:"No words left to check.",
@@ -143,7 +143,7 @@ function blankState(){return {v:1,lang:"en",created:now(),quota:10,maxRev:150,or
 let S;
 function load(){let r=null;try{r=localStorage.getItem(STORE_KEY);localStorage.setItem(STORE_KEY+"_t","1");}catch(e){storageOK=false;}
   try{S=r?JSON.parse(r):blankState();}catch(e){S=blankState();}
-  S=Object.assign(blankState(),S);}
+  S=Object.assign(blankState(),S);if(S.placement&&S.planSet===undefined&&Object.keys(S.words).some(k=>S.words[k].k==="l"))S.planSet=true;}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S));}catch(e){storageOK=false;}}
 function t(k){return T.en[k]||k;}
 function L(){const d=dayStr();if(!S.log[d])S.log[d]={n:0,r:0,c:0};return S.log[d];}
@@ -154,7 +154,7 @@ function isKnown(i){const w=ws(i);return w&&(w.k==="a"||w.k==="k");}
 function inQueue(i){const w=ws(i);return w&&(w.k==="l"||w.k==="m");}
 function dueList(limit){const n=now(),out=[];for(const id in S.words){const w=S.words[id];if((w.k==="l"||w.k==="m")&&w.d<=n&&E[+id])out.push(+id);}out.sort((a,b)=>S.words[a].d-S.words[b].d);return limit?out.slice(0,limit):out;}
 function nextSoon(){let best=Infinity;const n=now();for(const id in S.words){const w=S.words[id];if((w.k==="l"||w.k==="m")&&w.d>n&&w.d<best)best=w.d;}return best;}
-function orderList(){const a=[],ng=[],na=[];for(let i=0;i<NN;i++)ng.push(i);for(let i=NN;i<NT;i++)na.push(i);return S.order==="a"?na.concat(ng):ng.concat(na);}
+function orderList(){const a=[],ng=[],na=[];for(let i=0;i<NN;i++)ng.push(i);for(let i=NN;i<NT;i++)na.push(i);return ng.concat(na);}  /* always most essential first */
 let ORDER=null;
 
 /* Choose the next new word: priority words (answered "don't know" in the test) first, then frequency order.
@@ -215,6 +215,7 @@ function go(v,c){view=v;ctx=c||{};render();}
 const VIEWS={};
 VIEWS.home=function(){
   if(!S.placement) return placementIntro();
+  if(!S.planSet) return planView();
   const due=dueList().length, newLeft=remainingNewToday();
   const st=counts();
   const cov=coverage();
@@ -282,7 +283,16 @@ VIEWS.pres=function(){const P=S.placement;const nx=nextNew();
   return `<div class="card"><h2>${t("resTitle")}</h2><div>${t("resSize")}</div><div class="big">${P.size.toLocaleString()} <span style="font-size:16px;font-weight:400">/ ${NT.toLocaleString()}</span></div><div class="mut small">${t("resWords")}</div>
   ${P.fa>0.2?`<div class="fb warn small">${t("resFA")}</div>`:""}
   ${nx>=0?`<p>${t("resNext")} <b>${esc(E[nx][0])}</b></p>`:""}
-  <button class="btn pri" data-act="home">${t("cont")}</button><button class="btn sec" data-act="placeStart">${t("retake")}</button></div>`;};
+  <button class="btn pri" data-act="go" data-v="plan">${t("cont")}</button><button class="btn sec" data-act="placeStart">${t("retake")}</button></div>`;};
+const QUOTAS=[5,10,15,20,30],REVS=[50,100,150,200,300];
+function planView(){return `<div class="card"><h2>${t("planTitle")}</h2>
+  <label><b>${t("quota")}</b></label><select id="pQuota">${QUOTAS.map(n=>`<option ${S.quota===n?"selected":""}>${n}</option>`).join("")}</select>
+  <p class="small mut">${t("planQuotaHint")}</p>
+  <label><b>${t("maxRev")}</b></label><select id="pRev">${REVS.map(n=>`<option ${S.maxRev===n?"selected":""}>${n}</option>`).join("")}</select>
+  <p class="small mut">${t("carryNote")}</p>
+  <p class="small mut">${t("planLater")}</p>
+  <button class="btn pri" data-act="planSave">${t("planStart")}</button></div>`;}
+VIEWS.plan=planView;
 
 /* ---- study session ---- */
 function nextItem(){
@@ -307,6 +317,7 @@ VIEWS.done=function(){const soon=nextSoon();const mins=soon<Infinity?Math.max(1,
   return `<div class="card ctr"><h2>${t("doneTitle")}</h2><p class="mut">${t("doneText")}</p>
    ${mins&&mins<=60?`<p>${t("soonText").replace("{n}",mins)}</p><button class="btn pri" data-act="early">${t("practiceNow")}</button>`:""}
    ${paused?`<div class="fb warn small">${t("pauseNew")}</div>`:""}
+   ${dueList().length&&L().r>=S.maxRev?`<div class="fb warn small">${t("carryToday").replace("{n}",dueList().length)}</div>`:""}
    <button class="btn sec" data-act="home">${t("home")}</button>
    ${storageOK?"":`<button class="btn sec" data-act="export">${t("save")}</button>`}</div>`;};
 function topBar(label){const l=L();return `<div class="top"><span>${label}</span><span><a href="#" data-act="home">${t("home")}</a> · ${t("due")}: ${dueList().length} · ${t("newLeft")}: ${remainingNewToday()}</span></div>`;}
@@ -395,7 +406,7 @@ VIEWS.settings=function(){const P=S.placement;const nA=Object.values(S.words).fi
   return `<div class="card"><h2>${t("settings")}</h2>
   <label class="small mut">${t("quota")}</label><select data-act="setQuota">${[5,10,15,20,30,40].map(n=>`<option ${S.quota===n?"selected":""}>${n}</option>`).join("")}</select>
   <label class="small mut" style="display:block;margin-top:10px">${t("maxRev")}</label><select data-act="setMaxRev">${[50,100,150,200,300].map(n=>`<option ${S.maxRev===n?"selected":""}>${n}</option>`).join("")}</select>
-  <label class="small mut" style="display:block;margin-top:10px">${t("order")}</label><select data-act="setOrder"><option value="g" ${S.order==="g"?"selected":""}>${t("orderG")}</option><option value="a" ${S.order==="a"?"selected":""}>${t("orderA")}</option></select></div>
+  <p class="small mut">${t("carryNote")}</p></div>
   <div class="card"><p class="small mut">${t("saveNote")}</p><button class="btn pri" data-act="export">${t("save")}</button><button class="btn sec" data-act="import">${t("load")}</button></div>
   <div class="card"><button class="btn sec" data-act="placeStart">${P?t("retake"):t("placeStart")}</button>
   ${nA?`<button class="btn sec" data-act="go" data-v="triage">${t("triage")} (${nA})</button>`:""}</div>
@@ -424,12 +435,13 @@ function typed(val){const c=ctx;if(c.res)return;const v=val.trim().toLowerCase()
   c.res=res;grade(c.i,res!=="bad");render();}
 app.addEventListener("submit",ev=>{ev.preventDefault();const f=ev.target;if(f.dataset.act==="typeSubmit"){const inp=$("#typed");if(inp&&inp.value.trim())typed(inp.value);}});
 app.addEventListener("input",ev=>{if(ev.target.dataset.act==="search"){ctx.q=ev.target.value;$("#res").innerHTML=listHtml(ctx.q);}});
-app.addEventListener("change",ev=>{const a=ev.target.dataset.act;if(a==="setQuota"){S.quota=+ev.target.value;save();}if(a==="setMaxRev"){S.maxRev=+ev.target.value;save();}if(a==="setOrder"){S.order=ev.target.value;ORDER=null;save();}});
+app.addEventListener("change",ev=>{const a=ev.target.dataset.act;if(a==="setQuota"){S.quota=+ev.target.value;save();}if(a==="setMaxRev"){S.maxRev=+ev.target.value;save();}});
 app.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!el||el.tagName==="SELECT"||el.tagName==="INPUT"||el.tagName==="FORM")return;const a=el.dataset.act;
   if(el.tagName==="A")ev.preventDefault();
   const c=ctx;
   switch(a){
   case "home":go("home");break;
+  case "planSave":S.quota=+$("#pQuota").value;S.maxRev=+$("#pRev").value;S.planSet=true;save();go("home");break;
   case "go":go(el.dataset.v);break;
   case "lang":S.lang=el.dataset.l;save();render();break;
   case "speak":speak(el.dataset.txt);break;
