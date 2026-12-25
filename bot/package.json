@@ -1,0 +1,16 @@
+{
+  "name": "vocab-trainer-bot",
+  "private": true,
+  "type": "module",
+  "description": "Telegram bot for Dilmurod's IELTS Vocabulary Trainer: channel check, trainer link, join approvals, daily reminders.",
+  "scripts": {
+    "test": "node --test --no-warnings test/*.test.js",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

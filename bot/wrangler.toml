@@ -1,0 +1,17 @@
+# Cloudflare Worker settings. The deploy script fills in database_id,
+# so you never have to edit this file.
+name = "vocab-trainer-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vocab-trainer-bot"
+database_id = "__D1_DATABASE_ID__"
+
+[observability]
+enabled = true
