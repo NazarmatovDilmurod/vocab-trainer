@@ -54,6 +54,45 @@ a{color:var(--acc)}
 .tag{font-size:12px;padding:1px 7px;border-radius:6px;background:var(--acc2);color:var(--mut);white-space:nowrap}
 .hidden{display:none}
 footer{margin-top:24px;font-size:12px;color:var(--mut)}
+
+/* ---- dashboard visuals ---- */
+:root{--fire:#f2711c;--fireb:#fff1e6;--lrn:#f0b429;--gold:#d4a017}
+@media (prefers-color-scheme:dark){:root{--fireb:#3a2414}}
+.hero{display:flex;align-items:center;gap:14px}
+.flame{font-size:46px;line-height:1;filter:drop-shadow(0 2px 6px rgba(242,113,28,.35))}
+.flame.off{filter:grayscale(1);opacity:.35}
+.streakN{font-size:34px;font-weight:800;line-height:1}
+.week{display:flex;justify-content:space-between;margin-top:12px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mut);flex:1}
+.wd i{width:26px;height:26px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.wd.on i{background:var(--fire);color:#fff}
+.wd.free i{background:var(--fireb);border:2px dashed var(--fire)}
+.wd.today i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--fire)}
+.goal{display:flex;align-items:center;gap:14px}
+.ring{flex:0 0 auto}
+.ring text{font:700 17px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--ink)}
+.ring .sub{font:500 10px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)}
+.goal .txt b{font-size:17px}
+.stack{display:flex;height:16px;border-radius:9px;overflow:hidden;background:var(--line);margin:10px 0 6px}
+.stack i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.covbar{position:relative;height:18px;border-radius:10px;background:var(--line);margin:28px 0 8px;overflow:visible}
+.covbar>i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#3a5bd9,#1f9d55)}
+.mile{position:absolute;top:-22px;transform:translateX(-50%);font-size:11px;color:var(--mut);text-align:center}
+.mile::after{content:"";display:block;width:2px;height:26px;margin:2px auto 0;background:var(--card);opacity:.9}
+.mile.hit{color:var(--ok);font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tile .em{font-size:22px}.tile b{display:block;font-size:24px}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--ok)}
+.party{font-size:54px;animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.sbar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.sbar .prog{flex:1;margin:0}
+.sbar .prog>i{background:var(--ok);transition:width .3s}
 </style>
 </head>
 <body>
@@ -109,7 +148,7 @@ reset:"Delete everything and start again",resetConfirm:"All your progress will b
 storageWarn:"This browser can’t save your progress. At the end of each session, tap “Save my progress”.",
 streak:"Days in a row",reviewsToday:"Reviews today",dueTomorrow:"To review tomorrow",accuracy:"Correct answers (7 days)",
 search:"Type an English or Uzbek word",stNew:"new",stLearn:"learning",stMast:"learned",stKnown:"known",
-streakT:"Your streak",day:"day",days:"days",streakKeep:"Practice every day to keep it. One missed day is OK.",streakStart:"Practice today to start your streak.",todayGoal:"Today’s goal",reviewsW:"reviews",newW:"new words",about:"about",min:"min",goalDone:"Done for today. Great work!",practiceMore:"Check for more",wordsKnown:"Words you know",covShort:"Everyday English",covSub:"you can read (estimate)",weekT:"This week",learnedWell:"Learned well",learnedSub:"words",credit:"Word lists: NGSL and NAWL by Browne, Culligan & Phillips, CC BY-SA 4.0.",
+streakT:"Your streak",streakDone:"You practiced today. See you tomorrow!",goalDoneSub:"Come back tomorrow to keep your streak.",covLine:"You can read about {p}% of the words in everyday English.",nextMile:"Next goal: {p}%",allMiles:"You passed every goal. Amazing!",legKnow:"Know",legLearn:"Learning",legNew:"New",strength:"How well you know it",inRow:"in a row",day:"day",days:"days",streakKeep:"Practice every day to keep it. One missed day is OK.",streakStart:"Practice today to start your streak.",todayGoal:"Today’s goal",reviewsW:"reviews",newW:"new words",about:"about",min:"min",goalDone:"Done for today. Great work!",practiceMore:"Check for more",wordsKnown:"Words you know",covShort:"Everyday English",covSub:"you can read (estimate)",weekT:"This week",learnedWell:"Learned well",learnedSub:"words",credit:"Word lists: NGSL and NAWL by Browne, Culligan & Phillips, CC BY-SA 4.0.",
 listen:"Listen",newMeaning:"New meaning",knownMeaning:"You know this meaning",alreadyKnowMeaning:"I already know this meaning",alsoMeans:"also",forms:"Word family",cols:"Common phrases",ex:"Example",level:"Step",of:"of",placementDone:"Test taken",placementNot:"Test not taken"}
 };
 
@@ -219,28 +258,46 @@ function streak(){let d=now(),n=0,free=1;if(!active(dayStr(d)))d-=DAY;
   for(let k=0;k<3000;k++){const key=dayStr(d);if(active(key))n++;else if(free>0&&active(dayStr(d-DAY))){free--;}else break;d-=DAY;}return n;}
 function knownTotal(){let n=0;for(const id in S.words){if(+id>=NT)continue;const w=S.words[id];if(w.k==="a"||w.k==="k"||w.k==="m"||(w.k==="l"&&w.s>=3))n++;}return n;}
 function weekNew(){let n=0;for(let k=0;k<7;k++){const l=S.log[dayStr(now()-k*DAY)];if(l)n+=l.n||0;}return n;}
+function todayPlan(){const l=L(),revLeft=Math.max(0,Math.min(dueList().length,S.maxRev-l.r)),newLeft=remainingNewToday();
+  const done=l.r+l.n,total=done+revLeft+newLeft;return {l,revLeft,newLeft,done,total};}
+function ring(done,total,full){const r=30,c=2*Math.PI*r,f=total?Math.min(1,done/total):1;const col=f>=1?"var(--ok)":"var(--acc)";
+  return `<svg class="ring" width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="${done} of ${total}"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/>
+  <circle cx="38" cy="38" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 38 38)"/>
+  <text x="38" y="40" text-anchor="middle">${f>=1?"✓":done}</text><text class="sub" x="38" y="54" text-anchor="middle">${f>=1?"":"/ "+total}</text></svg>`;}
+function weekRow(){const names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];let h="";const sk=streak();
+  for(let k=6;k>=0;k--){const ts=now()-k*DAY,key=dayStr(ts),on=active(key);
+    const free=!on&&k>0&&sk>0&&active(dayStr(ts-DAY))&&(k===1?true:active(dayStr(ts+DAY)));
+    h+=`<div class="wd ${on?"on":""} ${free?"free":""} ${k===0?"today":""}"><i>${on?"✓":""}</i>${names[new Date(ts).getDay()]}</div>`;}
+  return `<div class="week">${h}</div>`;}
+const MILES=[0.5,0.7,0.8,0.9];
 VIEWS.home=function(){
   if(!S.placement) return placementIntro();
   if(!S.planSet) return planView();
-  const l=L(), revLeft=Math.max(0,Math.min(dueList().length,S.maxRev-l.r)), newLeft=remainingNewToday();
-  const mins=Math.max(1,Math.round((revLeft*8+newLeft*35)/60));
+  const P=todayPlan();
+  const mins=Math.max(1,Math.round((P.revLeft*8+P.newLeft*35)/60));
   const st=counts(), cov=coverage(), kn=knownTotal(), sk=streak(), wk=weekNew();
-  const doneToday=revLeft+newLeft===0;
+  const doneToday=P.revLeft+P.newLeft===0;
+  let learning=0;for(const id in S.words){if(+id<NT&&S.words[id].k==="l"&&S.words[id].s<3)learning++;}
+  const pct=x=>(100*x/NT).toFixed(2)+"%";
+  const nextMile=MILES.find(m=>cov<m);
   const needBackup=(now()-(S.lastBackup||S.created))>7*DAY && st.learning+st.mastered>20;
   return `${storageOK?"":`<div class="fb warn">${t("storageWarn")}</div>`}
-  <div class="card ctr"><div class="mut small">${t("streakT")}</div><div class="big">${sk} ${sk===1?t("day"):t("days")}</div>
-   <div class="small mut">${sk?t("streakKeep"):t("streakStart")}</div></div>
-  <div class="card"><b>${t("todayGoal")}</b>
-   ${doneToday?`<p>${t("goalDone")}</p>`:`<p>${revLeft} ${t("reviewsW")} + ${newLeft} ${t("newW")} · ${t("about")} ${mins} ${t("min")}</p>`}
-   <div class="bar ok"><i style="width:${Math.round(100*(l.r+l.n)/Math.max(1,l.r+l.n+revLeft+newLeft))}%"></i></div>
-   <button class="btn pri" data-act="study">${doneToday?t("practiceMore"):t("start")}</button></div>
-  <div class="stats">
-   <div class="stat"><span class="mut small">${t("wordsKnown")}</span><b>${kn.toLocaleString()}</b><span class="small mut">/ ${NT.toLocaleString()}</span></div>
-   <div class="stat"><span class="mut small">${t("covShort")}</span><b>${Math.round(cov*100)}%</b><span class="small mut">${t("covSub")}</span></div>
-   <div class="stat"><span class="mut small">${t("weekT")}</span><b>${wk}</b><span class="small mut">${t("newW")}</span></div>
-   <div class="stat"><span class="mut small">${t("learnedWell")}</span><b>${st.mastered}</b><span class="small mut">${t("learnedSub")}</span></div></div>
-  ${needBackup?`<div class="fb warn small">${t("backupNudge")} <a href="#" data-act="export">${t("save")}</a></div>`:""}
-  <button class="btn sec" data-act="go" data-v="settings">${t("settings")}</button>`;
+  <div class="card"><div class="hero"><div class="flame ${sk?"":"off"}">🔥</div><div><div class="streakN">${sk} ${sk===1?t("day"):t("days")}</div>
+   <div class="small mut">${sk?(active(dayStr())?t("streakDone"):t("streakKeep")):t("streakStart")}</div></div></div>${weekRow()}</div>
+  <div class="card"><div class="goal">${ring(P.done,P.total)}<div class="txt"><b>${t("todayGoal")}</b>
+   <div>${doneToday?t("goalDone"):`${P.revLeft} ${t("reviewsW")} + ${P.newLeft} ${t("newW")}`}</div>
+   <div class="small mut">${doneToday?t("goalDoneSub"):`⏱ ${t("about")} ${mins} ${t("min")}`}</div></div></div>
+   <button class="btn pri" data-act="study">${doneToday?t("practiceMore"):(P.done?t("cont"):t("start"))}</button></div>
+  <div class="card"><b>📖 ${t("covShort")}</b><div class="small mut">${t("covLine").replace("{p}",Math.round(cov*100))}</div>
+   <div class="covbar"><i style="width:${Math.min(100,cov*100).toFixed(1)}%"></i>${MILES.map(m=>`<div class="mile ${cov>=m?"hit":""}" style="left:${m*100}%">${cov>=m?"★":""}${m*100}%</div>`).join("")}</div>
+   <div class="small">${nextMile?t("nextMile").replace("{p}",nextMile*100):t("allMiles")}</div></div>
+  <div class="card"><b>🧠 ${t("wordsKnown")}: ${kn.toLocaleString()} <span class="mut" style="font-weight:400">/ ${NT.toLocaleString()}</span></b>
+   <div class="stack"><i style="width:${pct(kn)};background:var(--ok)"></i><i style="width:${pct(learning)};background:var(--lrn)"></i></div>
+   <div class="leg"><span style="--c:var(--ok)">${t("legKnow")} ${kn}</span><span style="--c:var(--lrn)">${t("legLearn")} ${learning}</span><span style="--c:var(--line)">${t("legNew")} ${Math.max(0,NT-kn-learning)}</span></div></div>
+  <div class="tiles"><div class="tile"><span class="em">📅</span><span class="small mut"> ${t("weekT")}</span><b>${wk}</b><span class="small mut">${t("newW")}</span></div>
+   <div class="tile"><span class="em">⭐</span><span class="small mut"> ${t("learnedWell")}</span><b>${st.mastered}</b><span class="small mut">${t("learnedSub")}</span></div></div>
+  ${needBackup?`<div class="fb warn small">💾 ${t("backupNudge")} <a href="#" data-act="export">${t("save")}</a></div>`:""}
+  <button class="btn sec" data-act="go" data-v="settings">⚙️ ${t("settings")}</button>`;
 };
 function counts(){let learning=0,mastered=0,known=0,nawl=0,ngslKnown=0;for(const id in S.words){const w=S.words[id];const i=+id;if(i>=NT)continue;
   if(w.k==="l")learning++;else if(w.k==="m")mastered++;else known++;
@@ -325,13 +382,14 @@ function study(){const it=nextItem();
   go("task",{i:it.i,task,last:it.i});}
 VIEWS.done=function(){const soon=nextSoon();const mins=soon<Infinity?Math.max(1,Math.ceil((soon-now())/MIN)):0;
   const paused=dueList().length>DUE_PAUSE_NEW&&remainingNewToday()>0;
-  return `<div class="card ctr"><h2>${t("doneTitle")}</h2><p class="mut">${t("doneText")}</p>
+  const sk=streak();
+  return `<div class="card ctr"><div class="party">🎉</div><h2>${t("doneTitle")}</h2>${sk?`<p><b>🔥 ${sk} ${sk===1?t("day"):t("days")}</b> ${t("inRow")}</p>`:""}<p class="mut">${t("doneText")}</p>
    ${mins&&mins<=60?`<p>${t("soonText").replace("{n}",mins)}</p><button class="btn pri" data-act="early">${t("practiceNow")}</button>`:""}
    ${paused?`<div class="fb warn small">${t("pauseNew")}</div>`:""}
    ${dueList().length&&L().r>=S.maxRev?`<div class="fb warn small">${t("carryToday").replace("{n}",dueList().length)}</div>`:""}
    <button class="btn sec" data-act="home">${t("home")}</button>
    ${storageOK?"":`<button class="btn sec" data-act="export">${t("save")}</button>`}</div>`;};
-function topBar(label){const l=L();return `<div class="top"><span>${label}</span><span><a href="#" data-act="home">${t("home")}</a> · ${t("due")}: ${dueList().length} · ${t("newLeft")}: ${remainingNewToday()}</span></div>`;}
+function topBar(label){const P=todayPlan();return `<div class="sbar"><a href="#" data-act="home" aria-label="${t("home")}">✕</a><div class="prog"><i style="width:${P.total?Math.round(100*P.done/P.total):0}%"></i></div><span>${P.done}/${P.total}</span></div><div class="top"><span>${label}</span></div>`;}
 function wordCard(i,showAll){const x=W(i);
   return `<div class="card">${x.sense?`<div class="tag" style="display:inline-block;margin-bottom:6px">${t("newMeaning")}</div>`:""}<div><span class="big">${esc(x.w)}</span><span class="pos">${esc(x.pos)}</span>${spk(x.w)}</div>
    ${x.sense?`<div class="small mut">${t("knownMeaning")}: ${esc(E[parentOf(i)][2])}</div>`:""}
@@ -368,8 +426,10 @@ function bestIdx(cols,w){const k=cols.findIndex(c=>formIn(c).toLowerCase()===w.t
 function optButtons(opts,label){const c=ctx;return opts.map(j=>{let cls="btn";if(c.res){if(j===c.i)cls+=" ok";else if(j===c.chosen)cls+=" bad";}
   return `<button class="${cls}" data-act="opt" data-j="${j}" ${c.res?"disabled":""}>${label(j)}</button>`;}).join("")+(c.res?"":`<button class="btn sec" data-act="opt" data-j="-1">${t("idk")}</button>`);}
 function feedback(i,res){const x=W(i);
-  const head=res==="ok"?`<b>${t("correct")}</b>`:res==="almost"?`<b>${t("almost")}</b> ${esc(ctx.target)}`:`<b>${t("wrong")}</b> ${t("answerWas")} <b>${esc(x.w)}</b> — ${esc(x.uz)}`;
-  return `<div class="fb ${res==="bad"?"bad":"ok"}">${head}<div class="sent" style="font-size:16px">${withBold(x.ex)}</div>${spk(x.w)}</div><button class="btn pri" data-act="nextQ" autofocus>${t("next")}</button>`;}
+  const head=res==="ok"?`<b>✅ ${t("correct")}</b>`:res==="almost"?`<b>✅ ${t("almost")}</b> ${esc(ctx.target)}`:`<b>❌ ${t("wrong")}</b> ${t("answerWas")} <b>${esc(x.w)}</b> — ${esc(x.uz)}`;
+  const w=ws(i),stg=w&&(w.k==="l"||w.k==="m")?w.s:0;
+  const dots=stg?`<div class="small mut" style="margin-top:6px">${t("strength")}<span class="dots">${[1,2,3,4,5,6,7].map(k=>`<i class="${k<=stg?"f":""}"></i>`).join("")}</span></div>`:"";
+  return `<div class="fb ${res==="bad"?"bad":"ok"}">${head}${dots}<div class="sent" style="font-size:16px">${withBold(x.ex)}</div>${spk(x.w)}</div><button class="btn pri" data-act="nextQ" autofocus>${t("next")}</button>`;}
 
 /* matching */
 VIEWS.match=function(){const c=ctx;let h=topBar(t("review"))+`<div class="card ctr"><b>${t("matchTitle")}</b></div><div class="match">`;
