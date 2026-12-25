@@ -22,8 +22,8 @@ jobs:
       run:
         working-directory: bot
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: node --test --no-warnings test/*.test.js
@@ -39,10 +39,11 @@ jobs:
     steps:
       - name: Waiting for setup
         if: env.HAS_SECRETS != 'true'
+        working-directory: .
         run: echo "::notice::Add the CLOUDFLARE_API_TOKEN and TELEGRAM_BOT_TOKEN secrets, then run this workflow again. See bot/SETUP.md."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: env.HAS_SECRETS == 'true'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: env.HAS_SECRETS == 'true'
         with:
           node-version: 22
