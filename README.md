@@ -1,4 +1,4 @@
-# Vocabulary Trainer (NGSL + NAWL) · Lugʻat murabbiyi
+# Dilmurod's IELTS | Vocabulary Trainer
 
 An offline-capable English vocabulary trainer for Uzbek-speaking learners: 2,809 New General Service List words and 957 New Academic Word List words, each with an Uzbek meaning, collocations and an example sentence. It starts with a placement test and uses spaced retrieval, with the task type changing at each review. Progress is saved in the browser, with a backup file option in Settings.
 

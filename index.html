@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Lugʻat murabbiyi · NGSL + NAWL</title>
+<title>Dilmurod's IELTS | Vocabulary Trainer</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#e3e6ee;--acc:#3a5bd9;--acc2:#e8edff;--ok:#1f9d55;--okb:#e6f6ec;--bad:#d64545;--badb:#fdecec;--warn:#b7791f;--warnb:#fff6e0}
 @media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--ink:#e8ebf2;--mut:#9aa3b5;--line:#2c3340;--acc:#7c96ff;--acc2:#252d44;--ok:#4cc38a;--okb:#16301f;--bad:#ff7b7b;--badb:#3a1c1c;--warn:#f0b75a;--warnb:#3a2e14}}
@@ -12,6 +12,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.4
 #app{max-width:560px;margin:0 auto;padding:12px 14px 40px}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 header h1{font-size:18px;margin:0;cursor:pointer}
+.tg{font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .lang button{border:0;background:transparent;color:var(--mut);padding:5px 10px;font-weight:600;cursor:pointer}
 .lang button.on{background:var(--acc);color:#fff}
@@ -90,48 +91,26 @@ const RELAPSE_WAIT = 10*MIN;
 
 /* ---------- i18n ---------- */
 const T = {
-uz:{title:"Lugʻat murabbiyi",today:"Bugun",start:"Boshlash",cont:"Davom etish",due:"Takrorlash kerak",newLeft:"Bugungi yangi soʻzlar",learning:"Oʻrganilmoqda",mastered:"Puxta oʻzlashtirildi",known:"Bilaman deb belgilangan",stats:"Statistika",settings:"Sozlamalar",words:"Soʻzlar roʻyxati",
-cov:"Umumiy ingliz tilidagi matnlarni qamrab olish (taxminiy)",covNote:"NGSL roʻyxati umumiy ingliz tilidagi matnlarning taxminan 92% ini qamraydi. Foiz siz bilgan va kamida 1 kunlik takrordan oʻtgan soʻzlar asosida hisoblanadi.",acad:"Akademik soʻzlar (NAWL)",acadNote:"NGSL va NAWL birgalikda akademik matnlarning taxminan 92% ini qamraydi.",
-placeTitle:"Darajani aniqlash testi",placeIntro:"Har bir soʻzni koʻring. Maʼnosini bilsangiz «Bilaman», bilmasangiz «Bilmayman»ni bosing. Ayrim soʻzlar oʻylab topilgan, ular ingliz tilida yoʻq. Halol javob bering: test shunga qarab siz allaqachon biladigan soʻzlarni ajratib qoʻyadi.",placeLen:"Taxminan 4–5 daqiqa: 100 ta soʻz va bir nechta tekshiruv savoli.",placeStart:"Testni boshlash",placeSkip:"Testsiz boshlash (eng koʻp ishlatiladigan soʻzlardan)",know:"Bilaman",dontKnow:"Bilmayman",doYouKnow:"Bu soʻzni bilasizmi?",
-checkTitle:"Tekshiruv",checkIntro:"«Bilaman» degan soʻzlaringizdan bir nechtasini tekshiramiz. Toʻgʻri maʼnoni tanlang.",chooseMeaning:"Toʻgʻri maʼnoni tanlang",chooseWord:"Toʻgʻri soʻzni tanlang",
-resTitle:"Natija",resSize:"Taxminiy soʻz boyligingiz (shu roʻyxatlar boʻyicha)",resFA:"Siz oʻylab topilgan soʻzlarning baʼzilarini «bilaman» dedingiz. Natija aniq boʻlmasligi mumkin. Testni qayta topshirishni tavsiya qilamiz.",resKnownBands:"Bu guruhlardagi soʻzlarni bilasiz deb belgiladik. Ularni keyinroq «Sozlamalar» boʻlimida tekshirib chiqishingiz mumkin.",resStartAt:"Oʻrganishni shu yerdan boshlaysiz:",retake:"Testni qayta topshirish",
-newWord:"Yangi soʻz",review:"Takrorlash",alreadyKnow:"Bu soʻzni bilaman",newToMe:"Bu soʻz men uchun yangi",gotIt:"Tushunarli, davom etish",
-correct:"Toʻgʻri!",wrong:"Notoʻgʻri",answerWas:"Toʻgʻri javob:",almost:"Deyarli toʻgʻri, imloga eʼtibor bering:",check:"Tekshirish",idk:"Bilmayman",next:"Keyingisi",
-matchTitle:"Juftlarini toping",colTitle:"Qaysi soʻz mos keladi?",gapTitle:"Boʻsh joyni toʻldiring",typeTitle:"Soʻzni yozing",formHint:"Soʻz shakli oʻzgargan boʻlishi mumkin.",typeHint:"Bosh harf va harflar soni koʻrsatilgan",
-doneTitle:"Bugungi mashgʻulot tugadi!",doneText:"Bugun yana takrorlash yoki yangi soʻz yoʻq. Ertaga qayting.",soonText:"Bir nechta soʻz {n} daqiqadan keyin takrorlanadi.",practiceNow:"Hozir takrorlash",home:"Bosh sahifa",
-pauseNew:"Takrorlash kerak boʻlgan soʻzlar koʻp, shuning uchun yangi soʻzlar vaqtincha toʻxtatildi. Avval takrorlang.",
-quota:"Kunlik yangi soʻzlar soni",maxRev:"Kunlik takrorlash chegarasi",order:"Tartib",orderG:"Avval umumiy soʻzlar (NGSL), keyin akademik (NAWL)",orderA:"Avval akademik soʻzlar (NAWL) — IELTS uchun",
-save:"Natijani saqlash (fayl)",load:"Natijani yuklash (fayl)",saveNote:"Natija shu brauzerda avtomatik saqlanadi. Faylni har safar shu brauzerda oching. Telefon yoki brauzerni almashtirsangiz, «Natijani saqlash» orqali zaxira fayl oling va yangi joyda «Natijani yuklash»ni bosing.",
-backupNudge:"Haftada bir marta zaxira nusxa oling:",loaded:"Natija yuklandi.",loadBad:"Bu fayl natija fayli emas yoki buzilgan.",loadConfirm:"Hozirgi natija almashtiriladi. Davom etasizmi?",
-triage:"«Bilaman» deb belgilangan soʻzlarni tekshirish",triageIntro:"Bilmagan soʻzlaringiz oʻrganish roʻyxatiga qoʻshiladi.",triageLeft:"Qoldi",triageNone:"Tekshiriladigan soʻz qolmadi.",
-reset:"Hammasini oʻchirib, qaytadan boshlash",resetConfirm:"Barcha natijalar oʻchiriladi. Ishonchingiz komilmi?",
-storageWarn:"Bu brauzer natijani saqlay olmayapti. Mashgʻulot oxirida «Natijani saqlash» tugmasi bilan zaxira oling.",
-streak:"Ketma-ket kunlar",reviewsToday:"Bugungi takrorlashlar",dueTomorrow:"Ertaga takrorlanadi",accuracy:"Aniqlik (7 kun)",
-search:"Qidirish (inglizcha yoki oʻzbekcha)",stNew:"yangi",stLearn:"oʻrganilmoqda",stMast:"puxta",stKnown:"bilaman",
-credit:"Soʻzlar roʻyxati: New General Service List 1.2 va New Academic Word List 1.2, mualliflar Charles Browne, Brent Culligan va Joseph Phillips (newgeneralservicelist.com), CC BY-SA 4.0 litsenziyasi asosida. Tarjimalar, birikmalar va misollar ham CC BY-SA 4.0 asosida tarqatiladi.",
-about:"Qanday ishlaydi?",aboutText:"Har bir soʻz oʻsib boruvchi oraliqlarda qaytadi: shu kuni, 1, 3, 7, 16 va 35 kundan keyin. Har bosqichda topshiriq turi oʻzgaradi: avval maʼnoni tanish, keyin soʻzni eslab yozish. Xato qilsangiz, soʻz bir bosqich orqaga qaytadi. Maʼnosi yaqin soʻzlar bir vaqtda berilmaydi, chunki ular aralashib ketadi. Har bir soʻz avval bitta asosiy maʼnosi bilan beriladi; keng tarqalgan ikkinchi maʼnosi esa birinchisi oʻzlashtirilgach, alohida karta sifatida keladi.",
-listen:"Tinglash",newMeaning:"Yangi maʼno",knownMeaning:"Siz bilgan maʼnosi",alreadyKnowMeaning:"Bu maʼnoni bilaman",alsoMeans:"yana",forms:"Soʻz oilasi",cols:"Birikmalar",ex:"Misol",level:"Bosqich",of:"dan",placementDone:"Test topshirilgan",placementNot:"Test topshirilmagan"},
-en:{title:"Vocabulary Trainer",today:"Today",start:"Start",cont:"Continue",due:"Reviews due",newLeft:"New words left today",learning:"Learning",mastered:"Mastered",known:"Marked as known",stats:"Statistics",settings:"Settings",words:"Word list",
-cov:"Estimated coverage of general English texts",covNote:"The NGSL covers about 92% of general English texts. This estimate counts words you know and words that have passed at least the 1-day review.",acad:"Academic words (NAWL)",acadNote:"Together, the NGSL and NAWL cover about 92% of academic texts.",
-placeTitle:"Placement test",placeIntro:"Look at each word. Tap “I know it” if you know its meaning, or “I don’t know” if you don’t. Some words are made up and don’t exist in English. Answer honestly: the test uses your answers to set aside the words you already know.",placeLen:"About 4–5 minutes: 100 words and a few check questions.",placeStart:"Start the test",placeSkip:"Skip the test (start from the most common words)",know:"I know it",dontKnow:"I don’t know",doYouKnow:"Do you know this word?",
-checkTitle:"Quick check",checkIntro:"Let’s check a few of the words you said you know. Choose the correct meaning.",chooseMeaning:"Choose the correct meaning",chooseWord:"Choose the correct word",
-resTitle:"Your result",resSize:"Estimated vocabulary size (on these lists)",resFA:"You said you know some of the made-up words, so this result may not be accurate. We suggest taking the test again.",resKnownBands:"We marked the words in these groups as known. You can check them later in Settings.",resStartAt:"You will start learning here:",retake:"Retake the test",
-newWord:"New word",review:"Review",alreadyKnow:"I already know this word",newToMe:"This word is new to me",gotIt:"Got it, continue",
-correct:"Correct!",wrong:"Not quite",answerWas:"Correct answer:",almost:"Almost right, check the spelling:",check:"Check",idk:"I don’t know",next:"Next",
-matchTitle:"Match the pairs",colTitle:"Which word fits?",gapTitle:"Fill the gap",typeTitle:"Type the word",formHint:"The word may need a different form.",typeHint:"First letter and number of letters shown",
-doneTitle:"You’re done for today!",doneText:"No more reviews or new words today. Come back tomorrow.",soonText:"Some words come back in {n} min.",practiceNow:"Practise them now",home:"Home",
-pauseNew:"You have many reviews waiting, so new words are paused for now. Review first.",
-quota:"New words per day",maxRev:"Daily review limit",order:"Order",orderG:"General words (NGSL) first, then academic (NAWL)",orderA:"Academic words (NAWL) first, for IELTS",
-save:"Save progress (file)",load:"Load progress (file)",saveNote:"Progress saves automatically in this browser. Open the file in the same browser each time. If you change phone or browser, tap “Save progress” to download a backup file, then tap “Load progress” on the new device.",
-backupNudge:"Make a backup once a week:",loaded:"Progress loaded.",loadBad:"This is not a progress file, or it is damaged.",loadConfirm:"This will replace your current progress. Continue?",
-triage:"Check the words marked as known",triageIntro:"Words you don’t know are added to your learning list.",triageLeft:"Left",triageNone:"No words left to check.",
-reset:"Delete everything and start again",resetConfirm:"All progress will be deleted. Are you sure?",
-storageWarn:"This browser can’t save your progress. Tap “Save progress” at the end of each session to keep a backup.",
-streak:"Day streak",reviewsToday:"Reviews today",dueTomorrow:"Due tomorrow",accuracy:"Accuracy (7 days)",
-search:"Search (English or Uzbek)",stNew:"new",stLearn:"learning",stMast:"mastered",stKnown:"known",
-credit:"Word lists: New General Service List 1.2 and New Academic Word List 1.2 by Charles Browne, Brent Culligan and Joseph Phillips (newgeneralservicelist.com), licensed CC BY-SA 4.0. The translations, collocations and examples are also shared under CC BY-SA 4.0.",
-about:"How it works",aboutText:"Each word comes back at growing intervals: the same day, then after 1, 3, 7, 16 and 35 days. The task changes at each stage, from recognising the meaning to recalling and typing the word. A mistake sends the word back one stage. Words with similar meanings are not introduced together, because they get mixed up. Each word starts with one main meaning; a common second meaning comes later as its own card, once the first is learned.",
-listen:"Listen",newMeaning:"New meaning",knownMeaning:"Meaning you know",alreadyKnowMeaning:"I already know this meaning",alsoMeans:"also",forms:"Word family",cols:"Collocations",ex:"Example",level:"Stage",of:"of",placementDone:"Test taken",placementNot:"Test not taken"}
+en:{title:"Dilmurod's IELTS | Vocabulary Trainer",brand:"Dilmurod's IELTS",sub:"Vocabulary Trainer",tg:"My Telegram channel",start:"Start",cont:"Continue",due:"Words to review",newLeft:"New words today",learning:"Learning",mastered:"Learned well",known:"Words you know",stats:"My progress",settings:"Settings",words:"Find a word",
+cov:"How much everyday English you can read (estimate)",acad:"Academic words for IELTS",
+placeTitle:"Level test",placeIntro:"First, a short test shows which words you already know, so you only study new words.",placeHow:"You will see 100 words. Tap “I know it” if you know what the word means. Tap “I don’t know” if you don’t. Some words are not real, so please be honest.",placeLen:"It takes about 5 minutes.",placeStart:"Start the test",know:"I know it",dontKnow:"I don’t know",doYouKnow:"Do you know this word?",
+checkTitle:"Quick check",checkIntro:"Now let’s check some words you said you know. Choose the right meaning.",chooseMeaning:"Choose the right meaning",chooseWord:"Choose the right word",
+resTitle:"Your result",resSize:"You know about",resWords:"of the most useful English words.",resFA:"You said you know some words that are not real, so this result may be wrong. You can take the test again.",resNext:"Next, you will learn the words you don’t know yet. Your first word is:",retake:"Take the test again",
+newWord:"New word",review:"Review",alreadyKnow:"I already know this word",newToMe:"This word is new to me",gotIt:"OK, next",
+correct:"Correct!",wrong:"Not quite.",answerWas:"The answer is",almost:"Almost! Check the spelling:",check:"Check",idk:"I don’t know",next:"Next",
+matchTitle:"Match the words",colTitle:"Which word fits?",gapTitle:"Fill the gap",typeTitle:"Type the word",formHint:"You may need to change the word a little (for example, add -s or -ed).",typeHint:"First letter and number of letters",
+doneTitle:"Well done! You finished today.",doneText:"Come back tomorrow for new words and reviews.",soonText:"Some words come back in {n} min.",practiceNow:"Review them now",home:"Home",
+pauseNew:"You have a lot of words to review, so there are no new words until you review them.",
+quota:"New words each day",maxRev:"Most reviews each day",order:"Which words first?",orderG:"Everyday words first",orderA:"Academic (IELTS) words first",
+save:"Save my progress (file)",load:"Load my progress (file)",saveNote:"Your progress saves on this phone automatically. Always open the site in the same browser. If you change phone or browser, tap “Save my progress”, then open the site on the new phone and tap “Load my progress”.",
+backupNudge:"Save a copy of your progress once a week:",loaded:"Your progress is back.",loadBad:"This file is not a progress file, or it is broken.",loadConfirm:"This will replace your progress now. Continue?",
+triage:"Check the words you know",triageIntro:"Words you don’t know will go to your study list.",triageLeft:"Left",triageNone:"No words left to check.",
+reset:"Delete everything and start again",resetConfirm:"All your progress will be deleted. Are you sure?",
+storageWarn:"This browser can’t save your progress. At the end of each session, tap “Save my progress”.",
+streak:"Days in a row",reviewsToday:"Reviews today",dueTomorrow:"To review tomorrow",accuracy:"Correct answers (7 days)",
+search:"Type an English or Uzbek word",stNew:"new",stLearn:"learning",stMast:"learned",stKnown:"known",
+credit:"Word lists: NGSL and NAWL by Browne, Culligan & Phillips, CC BY-SA 4.0.",
+listen:"Listen",newMeaning:"New meaning",knownMeaning:"You know this meaning",alreadyKnowMeaning:"I already know this meaning",alsoMeans:"also",forms:"Word family",cols:"Common phrases",ex:"Example",level:"Step",of:"of",placementDone:"Test taken",placementNot:"Test not taken"}
 };
 
 /* ---------- helpers ---------- */
@@ -160,13 +139,13 @@ const COVW = i => i<NN ? 0.92/((i+1)*HN) : 0;
 
 /* ---------- state ---------- */
 let storageOK=true;
-function blankState(){return {v:1,lang:"uz",created:now(),quota:10,maxRev:150,order:"g",placement:null,words:{},prio:[],deferred:[],log:{},lastBackup:0,recentNew:[]};}
+function blankState(){return {v:1,lang:"en",created:now(),quota:10,maxRev:150,order:"g",placement:null,words:{},prio:[],deferred:[],log:{},lastBackup:0,recentNew:[]};}
 let S;
 function load(){let r=null;try{r=localStorage.getItem(STORE_KEY);localStorage.setItem(STORE_KEY+"_t","1");}catch(e){storageOK=false;}
   try{S=r?JSON.parse(r):blankState();}catch(e){S=blankState();}
   S=Object.assign(blankState(),S);}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S));}catch(e){storageOK=false;}}
-function t(k){return (T[S.lang]||T.uz)[k]||T.en[k]||k;}
+function t(k){return T.en[k]||k;}
 function L(){const d=dayStr();if(!S.log[d])S.log[d]={n:0,r:0,c:0};return S.log[d];}
 function ws(i){return S.words[i];}
 
@@ -227,9 +206,10 @@ function spk(w){return hasSpeech?`<button class="spk" data-act="speak" data-txt=
 /* ---------- rendering ---------- */
 let view="home", ctx={};
 const app=$("#app");
+const TG_URL="https://t.me/dilmurod_nazarmatov";
 function frame(inner,opts){opts=opts||{};
-  return `<header><h1 data-act="home">${t("title")}</h1><div class="lang"><button data-act="lang" data-l="uz" class="${S.lang==="uz"?"on":""}">UZ</button><button data-act="lang" data-l="en" class="${S.lang==="en"?"on":""}">EN</button></div></header>${inner}`;}
-function render(){document.documentElement.lang=S.lang;const f=VIEWS[view]||VIEWS.home;app.innerHTML=frame(f());const a=app.querySelector("[autofocus]");if(a)a.focus();window.scrollTo(0,0);}
+  return `<header><h1 data-act="home">${esc(t("brand"))} <span class="mut" style="font-weight:500">| ${t("sub")}</span></h1><a class="tg" href="${TG_URL}" target="_blank" rel="noopener">@dilmurod_nazarmatov</a></header>${inner}<footer><a href="${TG_URL}" target="_blank" rel="noopener">${t("tg")}: @dilmurod_nazarmatov</a><div style="margin-top:6px">${t("credit")}</div></footer>`;}
+function render(){document.documentElement.lang="en";const f=VIEWS[view]||VIEWS.home;app.innerHTML=frame(f());const a=app.querySelector("[autofocus]");if(a)a.focus();window.scrollTo(0,0);}
 function go(v,c){view=v;ctx=c||{};render();}
 
 const VIEWS={};
@@ -244,12 +224,11 @@ VIEWS.home=function(){
    <div class="stat"><span class="mut small">${t("due")}</span><b>${due}</b></div>
    <div class="stat"><span class="mut small">${t("newLeft")}</span><b>${newLeft}</b></div></div>
    <button class="btn pri" data-act="study">${t("start")}</button></div>
-  <div class="card"><div class="small mut">${t("cov")}</div><div class="bar"><i style="width:${(cov*100/0.92*100/100).toFixed(1)}%"></i></div><b>${(cov*100).toFixed(1)}%</b> <span class="mut small">/ 92%</span>
+  <div class="card"><div class="small mut">${t("cov")}</div><div class="bar"><i style="width:${(cov*100/0.92*100/100).toFixed(1)}%"></i></div><b>${Math.round(cov*100)}%</b>
    <div class="small mut" style="margin-top:10px">${t("acad")}</div><div class="bar ok"><i style="width:${(st.nawl/957*100).toFixed(1)}%"></i></div><b>${st.nawl}</b> <span class="mut small">/ 957</span></div>
   ${needBackup?`<div class="fb warn small">${t("backupNudge")} <a href="#" data-act="export">${t("save")}</a></div>`:""}
   <div class="row"><button class="btn sec" data-act="go" data-v="stats">${t("stats")}</button><button class="btn sec" data-act="go" data-v="list">${t("words")}</button></div>
-  <button class="btn sec" data-act="go" data-v="settings">${t("settings")}</button>
-  <footer>${t("credit")}</footer>`;
+  <button class="btn sec" data-act="go" data-v="settings">${t("settings")}</button>`;
 };
 function counts(){let learning=0,mastered=0,known=0,nawl=0,ngslKnown=0;for(const id in S.words){const w=S.words[id];const i=+id;if(i>=NT)continue;
   if(w.k==="l")learning++;else if(w.k==="m")mastered++;else known++;
@@ -259,9 +238,8 @@ function counts(){let learning=0,mastered=0,known=0,nawl=0,ngslKnown=0;for(const
 function coverage(){let c=0;for(const id in S.words){const i=+id;if(i>=NN)continue;const w=S.words[id];if(w.k==="a"||w.k==="k"||w.k==="m"||(w.k==="l"&&w.s>=3))c+=COVW(i);}return Math.min(0.92,c);}
 
 /* ---- placement ---- */
-function placementIntro(){return `<div class="card"><h2>${t("placeTitle")}</h2><p>${t("placeIntro")}</p><p class="mut small">${t("placeLen")}</p>
-  <button class="btn pri" data-act="placeStart">${t("placeStart")}</button><button class="btn sec" data-act="placeSkip">${t("placeSkip")}</button></div>
-  <div class="card small"><b>${t("about")}</b><p class="mut">${t("aboutText")}</p></div><footer>${t("credit")}</footer>`;}
+function placementIntro(){return `<div class="card"><h2>${t("placeTitle")}</h2><p>${t("placeIntro")}</p><p>${t("placeHow")}</p><p class="mut small">${t("placeLen")}</p>
+  <button class="btn pri" data-act="placeStart">${t("placeStart")}</button></div>`;}
 function buildPlacement(){const items=[];
   BANDS.forEach((b,bi)=>{const pool=[];for(let i=b[1];i<b[2];i++)if(!E[i][7])pool.push(i);pick(pool,10).forEach(i=>items.push({i,b:bi}));});
   pick(PSEUDO,20).forEach(p=>items.push({p}));
@@ -301,11 +279,9 @@ function finishPlacement(P){
   S.placement={date:now(),bands,fa,size,knownBands};ORDER=null;save();
   go("pres");}
 VIEWS.pres=function(){const P=S.placement;const nx=nextNew();
-  return `<div class="card"><h2>${t("resTitle")}</h2><div class="mut small">${t("resSize")}</div><div class="big">≈ ${P.size.toLocaleString()}</div>
+  return `<div class="card"><h2>${t("resTitle")}</h2><div>${t("resSize")}</div><div class="big">${P.size.toLocaleString()} <span style="font-size:16px;font-weight:400">/ ${NT.toLocaleString()}</span></div><div class="mut small">${t("resWords")}</div>
   ${P.fa>0.2?`<div class="fb warn small">${t("resFA")}</div>`:""}
-  ${BANDS.map((b,bi)=>`<div class="small" style="margin-top:8px">${b[0]} ${P.knownBands.includes(bi)?"✓":""}</div><div class="bar ${P.knownBands.includes(bi)?"ok":""}"><i style="width:${Math.round(P.bands[bi]*100)}%"></i></div>`).join("")}
-  ${P.knownBands.length?`<p class="small mut">${t("resKnownBands")}</p>`:""}
-  ${nx>=0?`<p>${t("resStartAt")} <b>${esc(E[nx][0])}</b> <span class="tag">${nx<NN?"NGSL "+(nx+1):"NAWL "+(nx-NN+1)}</span></p>`:""}
+  ${nx>=0?`<p>${t("resNext")} <b>${esc(E[nx][0])}</b></p>`:""}
   <button class="btn pri" data-act="home">${t("cont")}</button><button class="btn sec" data-act="placeStart">${t("retake")}</button></div>`;};
 
 /* ---- study session ---- */
@@ -341,7 +317,7 @@ function wordCard(i,showAll){const x=W(i);
    <div class="sent">${withBold(x.ex)}</div>
    ${x.col.length?`<div class="small mut">${t("cols")}</div><div>${x.col.map(c=>`<span class="col">${withBold(c)}</span>`).join("")}</div>`:""}
    ${x.forms?`<div class="small mut" style="margin-top:8px">${t("forms")}: ${esc(x.forms)}</div>`:""}
-   <div class="small mut" style="margin-top:8px"><span class="tag">${x.list} ${x.rank}</span></div></div>`;}
+   </div>`;}
 VIEWS.newcard=function(){const i=ctx.i,x=W(i);
   if(ctx.step==="ask")return `${topBar(x.sense?t("newMeaning"):t("newWord"))}<div class="card ctr">${x.sense?`<div class="small mut">${t("knownMeaning")}: ${esc(E[parentOf(i)][2])}</div>`:""}<div class="big">${esc(x.w)}<span class="pos">${esc(x.pos)}</span></div>${spk(x.w)}<div class="sent">${withBold(x.ex)}</div></div>
     <button class="btn pri" data-act="newLearn">${t("newToMe")}</button><button class="btn sec" data-act="newKnow">${x.sense?t("alreadyKnowMeaning"):t("alreadyKnow")}</button>`;
@@ -404,16 +380,15 @@ VIEWS.stats=function(){const st=counts();const days=Object.keys(S.log).sort();le
    <div class="stat"><span class="mut small">${t("reviewsToday")}</span><b>${L().r}</b></div>
    <div class="stat"><span class="mut small">${t("dueTomorrow")}</span><b>${dueT}</b></div>
    <div class="stat"><span class="mut small">${t("accuracy")}</span><b>${r7?Math.round(c7/r7*100)+"%":"–"}</b></div>
-   <div class="stat"><span class="mut small">${t("resSize")}</span><b>${P?"≈ "+P.size:"–"}</b></div></div>
-   <p class="small mut">${t("covNote")}</p><p class="small mut">${t("acadNote")}</p></div>
-   <div class="card small"><b>${t("about")}</b><p class="mut">${t("aboutText")}</p></div>
+   <div class="stat"><span class="mut small">${t("newLeft")}</span><b>${remainingNewToday()}</b></div></div>
+</div>
    <button class="btn sec" data-act="home">${t("home")}</button>`;};
 
 /* word list */
 VIEWS.list=function(){return `<div class="card"><input type="text" id="q" placeholder="${t("search")}" value="${esc(ctx.q||"")}" data-act="search" autofocus><div class="list" id="res">${listHtml(ctx.q||"")}</div></div><button class="btn sec" data-act="home">${t("home")}</button>`;};
 function listHtml(q){q=q.trim().toLowerCase();const out=[];for(let i=0;i<NT&&out.length<60;i++){const e=E[i];if(!q||e[0].toLowerCase().startsWith(q)||e[2].toLowerCase().includes(q))out.push(i);}
-  return out.map(i=>{const w=ws(i);const s=!w?t("stNew"):w.k==="m"?t("stMast"):w.k==="l"?t("stLearn")+" "+w.s+"/7":t("stKnown");
-   return `<div class="it"><div><b>${esc(E[i][0])}</b> <span class="mut small">${esc(E[i][1])}</span><div class="small">${esc(E[i][2])}${E[NT+i]?` <span class="mut">· ${t("alsoMeans")}: ${esc(E[NT+i][2])}</span>`:""}</div></div><div><span class="tag">${i<NN?"NGSL "+(i+1):"NAWL "+(i-NN+1)}</span><div class="small mut" style="text-align:right">${s}</div></div></div>`;}).join("");}
+  return out.map(i=>{const w=ws(i);const s=!w?t("stNew"):w.k==="m"?t("stMast"):w.k==="l"?t("stLearn"):t("stKnown");
+   return `<div class="it"><div><b>${esc(E[i][0])}</b> <span class="mut small">${esc(E[i][1])}</span><div class="small">${esc(E[i][2])}${E[NT+i]?` <span class="mut">· ${t("alsoMeans")}: ${esc(E[NT+i][2])}</span>`:""}</div></div><div class="small mut" style="text-align:right;white-space:nowrap">${s}</div></div>`;}).join("");}
 
 /* settings */
 VIEWS.settings=function(){const P=S.placement;const nA=Object.values(S.words).filter(w=>w.k==="a").length;
@@ -422,11 +397,10 @@ VIEWS.settings=function(){const P=S.placement;const nA=Object.values(S.words).fi
   <label class="small mut" style="display:block;margin-top:10px">${t("maxRev")}</label><select data-act="setMaxRev">${[50,100,150,200,300].map(n=>`<option ${S.maxRev===n?"selected":""}>${n}</option>`).join("")}</select>
   <label class="small mut" style="display:block;margin-top:10px">${t("order")}</label><select data-act="setOrder"><option value="g" ${S.order==="g"?"selected":""}>${t("orderG")}</option><option value="a" ${S.order==="a"?"selected":""}>${t("orderA")}</option></select></div>
   <div class="card"><p class="small mut">${t("saveNote")}</p><button class="btn pri" data-act="export">${t("save")}</button><button class="btn sec" data-act="import">${t("load")}</button></div>
-  <div class="card"><div class="small mut">${P?t("placementDone")+" · ≈ "+P.size:t("placementNot")}</div><button class="btn sec" data-act="placeStart">${P?t("retake"):t("placeStart")}</button>
+  <div class="card"><button class="btn sec" data-act="placeStart">${P?t("retake"):t("placeStart")}</button>
   ${nA?`<button class="btn sec" data-act="go" data-v="triage">${t("triage")} (${nA})</button>`:""}</div>
   <div class="card"><button class="btn bad sec" data-act="reset">${t("reset")}</button></div>
-  <button class="btn sec" data-act="home">${t("home")}</button>
-  <footer>${t("credit")}</footer>`;};
+  <button class="btn sec" data-act="home">${t("home")}</button>`;};
 
 /* ---------- export / import ---------- */
 function exportProgress(){S.lastBackup=now();save();const blob=new Blob([JSON.stringify({app:"lugat-trainer",v:1,saved:new Date().toISOString(),state:S})],{type:"application/json"});
@@ -460,7 +434,7 @@ app.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!e
   case "lang":S.lang=el.dataset.l;save();render();break;
   case "speak":speak(el.dataset.txt);break;
   case "placeStart":go("place",{P:buildPlacement()});break;
-  case "placeSkip":S.placement={date:now(),bands:BANDS.map(()=>0),fa:0,size:0,knownBands:[],skipped:true};save();go("home");break;
+  case "placeSkipX":S.placement={date:now(),bands:BANDS.map(()=>0),fa:0,size:0,knownBands:[],skipped:true};save();go("home");break;
   case "pAns":{const P=c.P;const it=P.items[P.k];P.ans.push(Object.assign({y:el.dataset.y==="1"},it));P.k++;if(P.k>=P.items.length)startCheck(P);else render();break;}
   case "pCk":{const P=c.P;const q=P.check[P.ck];const j=+el.dataset.j;P.cres.push({i:q.i,b:q.b,ok:j===q.i});P.ck++;if(P.ck>=P.check.length)finishPlacement(P);else render();break;}
   case "study":ctx={};study();break;
