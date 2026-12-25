@@ -109,7 +109,7 @@ reset:"Delete everything and start again",resetConfirm:"All your progress will b
 storageWarn:"This browser can’t save your progress. At the end of each session, tap “Save my progress”.",
 streak:"Days in a row",reviewsToday:"Reviews today",dueTomorrow:"To review tomorrow",accuracy:"Correct answers (7 days)",
 search:"Type an English or Uzbek word",stNew:"new",stLearn:"learning",stMast:"learned",stKnown:"known",
-credit:"Word lists: NGSL and NAWL by Browne, Culligan & Phillips, CC BY-SA 4.0.",
+streakT:"Your streak",day:"day",days:"days",streakKeep:"Practice every day to keep it. One missed day is OK.",streakStart:"Practice today to start your streak.",todayGoal:"Today’s goal",reviewsW:"reviews",newW:"new words",about:"about",min:"min",goalDone:"Done for today. Great work!",practiceMore:"Check for more",wordsKnown:"Words you know",covShort:"Everyday English",covSub:"you can read (estimate)",weekT:"This week",learnedWell:"Learned well",learnedSub:"words",credit:"Word lists: NGSL and NAWL by Browne, Culligan & Phillips, CC BY-SA 4.0.",
 listen:"Listen",newMeaning:"New meaning",knownMeaning:"You know this meaning",alreadyKnowMeaning:"I already know this meaning",alsoMeans:"also",forms:"Word family",cols:"Common phrases",ex:"Example",level:"Step",of:"of",placementDone:"Test taken",placementNot:"Test not taken"}
 };
 
@@ -213,22 +213,33 @@ function render(){document.documentElement.lang="en";const f=VIEWS[view]||VIEWS.
 function go(v,c){view=v;ctx=c||{};render();}
 
 const VIEWS={};
+/* Day streak: consecutive days with practice. One missed day is forgiven; today does not break it until it is over. */
+function active(k){const l=S.log[k];return !!(l&&(l.r||l.n));}
+function streak(){let d=now(),n=0,free=1;if(!active(dayStr(d)))d-=DAY;
+  for(let k=0;k<3000;k++){const key=dayStr(d);if(active(key))n++;else if(free>0&&active(dayStr(d-DAY))){free--;}else break;d-=DAY;}return n;}
+function knownTotal(){let n=0;for(const id in S.words){if(+id>=NT)continue;const w=S.words[id];if(w.k==="a"||w.k==="k"||w.k==="m"||(w.k==="l"&&w.s>=3))n++;}return n;}
+function weekNew(){let n=0;for(let k=0;k<7;k++){const l=S.log[dayStr(now()-k*DAY)];if(l)n+=l.n||0;}return n;}
 VIEWS.home=function(){
   if(!S.placement) return placementIntro();
   if(!S.planSet) return planView();
-  const due=dueList().length, newLeft=remainingNewToday();
-  const st=counts();
-  const cov=coverage();
+  const l=L(), revLeft=Math.max(0,Math.min(dueList().length,S.maxRev-l.r)), newLeft=remainingNewToday();
+  const mins=Math.max(1,Math.round((revLeft*8+newLeft*35)/60));
+  const st=counts(), cov=coverage(), kn=knownTotal(), sk=streak(), wk=weekNew();
+  const doneToday=revLeft+newLeft===0;
   const needBackup=(now()-(S.lastBackup||S.created))>7*DAY && st.learning+st.mastered>20;
   return `${storageOK?"":`<div class="fb warn">${t("storageWarn")}</div>`}
-  <div class="card"><div class="stats">
-   <div class="stat"><span class="mut small">${t("due")}</span><b>${due}</b></div>
-   <div class="stat"><span class="mut small">${t("newLeft")}</span><b>${newLeft}</b></div></div>
-   <button class="btn pri" data-act="study">${t("start")}</button></div>
-  <div class="card"><div class="small mut">${t("cov")}</div><div class="bar"><i style="width:${(cov*100/0.92*100/100).toFixed(1)}%"></i></div><b>${Math.round(cov*100)}%</b>
-   <div class="small mut" style="margin-top:10px">${t("acad")}</div><div class="bar ok"><i style="width:${(st.nawl/957*100).toFixed(1)}%"></i></div><b>${st.nawl}</b> <span class="mut small">/ 957</span></div>
+  <div class="card ctr"><div class="mut small">${t("streakT")}</div><div class="big">${sk} ${sk===1?t("day"):t("days")}</div>
+   <div class="small mut">${sk?t("streakKeep"):t("streakStart")}</div></div>
+  <div class="card"><b>${t("todayGoal")}</b>
+   ${doneToday?`<p>${t("goalDone")}</p>`:`<p>${revLeft} ${t("reviewsW")} + ${newLeft} ${t("newW")} · ${t("about")} ${mins} ${t("min")}</p>`}
+   <div class="bar ok"><i style="width:${Math.round(100*(l.r+l.n)/Math.max(1,l.r+l.n+revLeft+newLeft))}%"></i></div>
+   <button class="btn pri" data-act="study">${doneToday?t("practiceMore"):t("start")}</button></div>
+  <div class="stats">
+   <div class="stat"><span class="mut small">${t("wordsKnown")}</span><b>${kn.toLocaleString()}</b><span class="small mut">/ ${NT.toLocaleString()}</span></div>
+   <div class="stat"><span class="mut small">${t("covShort")}</span><b>${Math.round(cov*100)}%</b><span class="small mut">${t("covSub")}</span></div>
+   <div class="stat"><span class="mut small">${t("weekT")}</span><b>${wk}</b><span class="small mut">${t("newW")}</span></div>
+   <div class="stat"><span class="mut small">${t("learnedWell")}</span><b>${st.mastered}</b><span class="small mut">${t("learnedSub")}</span></div></div>
   ${needBackup?`<div class="fb warn small">${t("backupNudge")} <a href="#" data-act="export">${t("save")}</a></div>`:""}
-  <div class="row"><button class="btn sec" data-act="go" data-v="stats">${t("stats")}</button><button class="btn sec" data-act="go" data-v="list">${t("words")}</button></div>
   <button class="btn sec" data-act="go" data-v="settings">${t("settings")}</button>`;
 };
 function counts(){let learning=0,mastered=0,known=0,nawl=0,ngslKnown=0;for(const id in S.words){const w=S.words[id];const i=+id;if(i>=NT)continue;
@@ -283,7 +294,7 @@ VIEWS.pres=function(){const P=S.placement;const nx=nextNew();
   return `<div class="card"><h2>${t("resTitle")}</h2><div>${t("resSize")}</div><div class="big">${P.size.toLocaleString()} <span style="font-size:16px;font-weight:400">/ ${NT.toLocaleString()}</span></div><div class="mut small">${t("resWords")}</div>
   ${P.fa>0.2?`<div class="fb warn small">${t("resFA")}</div>`:""}
   ${nx>=0?`<p>${t("resNext")} <b>${esc(E[nx][0])}</b></p>`:""}
-  <button class="btn pri" data-act="go" data-v="plan">${t("cont")}</button><button class="btn sec" data-act="placeStart">${t("retake")}</button></div>`;};
+  <button class="btn pri" data-act="go" data-v="plan">${t("cont")}</button></div>`;};
 const QUOTAS=[5,10,15,20,30],REVS=[50,100,150,200,300];
 function planView(){return `<div class="card"><h2>${t("planTitle")}</h2>
   <label><b>${t("quota")}</b></label><select id="pQuota">${QUOTAS.map(n=>`<option ${S.quota===n?"selected":""}>${n}</option>`).join("")}</select>
@@ -379,38 +390,14 @@ VIEWS.triage=function(){const ids=[];for(const id in S.words)if(S.words[id].k===
    <button class="btn sec" data-act="home">${t("home")}</button>`;};
 
 /* stats */
-VIEWS.stats=function(){const st=counts();const days=Object.keys(S.log).sort();let streak=0;{let d=new Date();for(;;){const k=dayStr(d.getTime());if(S.log[k]&&(S.log[k].r||S.log[k].n)){streak++;d=new Date(d.getTime()-DAY);}else{if(k===dayStr()&&streak===0){d=new Date(d.getTime()-DAY);if(S.log[dayStr(d.getTime())])continue;}break;}}}
-  let r7=0,c7=0;for(let k=0;k<7;k++){const l=S.log[dayStr(now()-k*DAY)];if(l){r7+=l.r;c7+=l.c;}}
-  const tomorrowEnd=new Date();tomorrowEnd.setHours(24+24,0,0,0);let dueT=0;for(const id in S.words){const w=S.words[id];if((w.k==="l"||w.k==="m")&&w.d<=tomorrowEnd.getTime())dueT++;}
-  const P=S.placement;
-  return `<div class="card"><h2>${t("stats")}</h2><div class="stats">
-   <div class="stat"><span class="mut small">${t("learning")}</span><b>${st.learning}</b></div>
-   <div class="stat"><span class="mut small">${t("mastered")}</span><b>${st.mastered}</b></div>
-   <div class="stat"><span class="mut small">${t("known")}</span><b>${st.known}</b></div>
-   <div class="stat"><span class="mut small">${t("streak")}</span><b>${streak}</b></div>
-   <div class="stat"><span class="mut small">${t("reviewsToday")}</span><b>${L().r}</b></div>
-   <div class="stat"><span class="mut small">${t("dueTomorrow")}</span><b>${dueT}</b></div>
-   <div class="stat"><span class="mut small">${t("accuracy")}</span><b>${r7?Math.round(c7/r7*100)+"%":"–"}</b></div>
-   <div class="stat"><span class="mut small">${t("newLeft")}</span><b>${remainingNewToday()}</b></div></div>
-</div>
-   <button class="btn sec" data-act="home">${t("home")}</button>`;};
-
-/* word list */
-VIEWS.list=function(){return `<div class="card"><input type="text" id="q" placeholder="${t("search")}" value="${esc(ctx.q||"")}" data-act="search" autofocus><div class="list" id="res">${listHtml(ctx.q||"")}</div></div><button class="btn sec" data-act="home">${t("home")}</button>`;};
-function listHtml(q){q=q.trim().toLowerCase();const out=[];for(let i=0;i<NT&&out.length<60;i++){const e=E[i];if(!q||e[0].toLowerCase().startsWith(q)||e[2].toLowerCase().includes(q))out.push(i);}
-  return out.map(i=>{const w=ws(i);const s=!w?t("stNew"):w.k==="m"?t("stMast"):w.k==="l"?t("stLearn"):t("stKnown");
-   return `<div class="it"><div><b>${esc(E[i][0])}</b> <span class="mut small">${esc(E[i][1])}</span><div class="small">${esc(E[i][2])}${E[NT+i]?` <span class="mut">· ${t("alsoMeans")}: ${esc(E[NT+i][2])}</span>`:""}</div></div><div class="small mut" style="text-align:right;white-space:nowrap">${s}</div></div>`;}).join("");}
-
 /* settings */
 VIEWS.settings=function(){const P=S.placement;const nA=Object.values(S.words).filter(w=>w.k==="a").length;
   return `<div class="card"><h2>${t("settings")}</h2>
-  <label class="small mut">${t("quota")}</label><select data-act="setQuota">${[5,10,15,20,30,40].map(n=>`<option ${S.quota===n?"selected":""}>${n}</option>`).join("")}</select>
-  <label class="small mut" style="display:block;margin-top:10px">${t("maxRev")}</label><select data-act="setMaxRev">${[50,100,150,200,300].map(n=>`<option ${S.maxRev===n?"selected":""}>${n}</option>`).join("")}</select>
+  <label class="small mut">${t("quota")}</label><select data-act="setQuota">${QUOTAS.map(n=>`<option ${S.quota===n?"selected":""}>${n}</option>`).join("")}</select>
+  <label class="small mut" style="display:block;margin-top:10px">${t("maxRev")}</label><select data-act="setMaxRev">${REVS.map(n=>`<option ${S.maxRev===n?"selected":""}>${n}</option>`).join("")}</select>
   <p class="small mut">${t("carryNote")}</p></div>
   <div class="card"><p class="small mut">${t("saveNote")}</p><button class="btn pri" data-act="export">${t("save")}</button><button class="btn sec" data-act="import">${t("load")}</button></div>
-  <div class="card"><button class="btn sec" data-act="placeStart">${P?t("retake"):t("placeStart")}</button>
-  ${nA?`<button class="btn sec" data-act="go" data-v="triage">${t("triage")} (${nA})</button>`:""}</div>
-  <div class="card"><button class="btn bad sec" data-act="reset">${t("reset")}</button></div>
+  ${nA?`<div class="card"><button class="btn sec" data-act="go" data-v="triage">${t("triage")} (${nA})</button></div>`:""}
   <button class="btn sec" data-act="home">${t("home")}</button>`;};
 
 /* ---------- export / import ---------- */
@@ -434,7 +421,6 @@ function typed(val){const c=ctx;if(c.res)return;const v=val.trim().toLowerCase()
   let res="bad";if(v===tg||v===w)res="ok";else if(v.length>=5&&(lev(v,tg)<=1||lev(v,w)<=1))res="almost";
   c.res=res;grade(c.i,res!=="bad");render();}
 app.addEventListener("submit",ev=>{ev.preventDefault();const f=ev.target;if(f.dataset.act==="typeSubmit"){const inp=$("#typed");if(inp&&inp.value.trim())typed(inp.value);}});
-app.addEventListener("input",ev=>{if(ev.target.dataset.act==="search"){ctx.q=ev.target.value;$("#res").innerHTML=listHtml(ctx.q);}});
 app.addEventListener("change",ev=>{const a=ev.target.dataset.act;if(a==="setQuota"){S.quota=+ev.target.value;save();}if(a==="setMaxRev"){S.maxRev=+ev.target.value;save();}});
 app.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!el||el.tagName==="SELECT"||el.tagName==="INPUT"||el.tagName==="FORM")return;const a=el.dataset.act;
   if(el.tagName==="A")ev.preventDefault();
@@ -445,7 +431,7 @@ app.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!e
   case "go":go(el.dataset.v);break;
   case "lang":S.lang=el.dataset.l;save();render();break;
   case "speak":speak(el.dataset.txt);break;
-  case "placeStart":go("place",{P:buildPlacement()});break;
+  case "placeStart":if(!S.placement)go("place",{P:buildPlacement()});break;
   case "placeSkipX":S.placement={date:now(),bands:BANDS.map(()=>0),fa:0,size:0,knownBands:[],skipped:true};save();go("home");break;
   case "pAns":{const P=c.P;const it=P.items[P.k];P.ans.push(Object.assign({y:el.dataset.y==="1"},it));P.k++;if(P.k>=P.items.length)startCheck(P);else render();break;}
   case "pCk":{const P=c.P;const q=P.check[P.ck];const j=+el.dataset.j;P.cres.push({i:q.i,b:q.b,ok:j===q.i});P.ck++;if(P.ck>=P.check.length)finishPlacement(P);else render();break;}
