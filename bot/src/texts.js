@@ -130,10 +130,9 @@ export const T = {
     `Make sure I'm an admin there with the right to invite users.`,
 
   welcomeDm:
-    `Welcome to the channel! 👋\n\n` +
-    `Here's a gift for you: a free vocabulary trainer with the 3,766 most useful English words, ` +
-    `Uzbek meanings and short daily reviews.\n\n` +
-    `Tap the button below to get it.`,
+    `Welcome to the channel! 👋\n` +
+    `Here's a gift for you: a free vocabulary trainer. ` +
+    `Learn the 3,766 most useful English words to understand 90%+ of everyday English.`,
 
   welcomeCurrent: (custom) =>
     custom ? `This is the welcome message new members get now:` : `New members get this default welcome message now:`,
