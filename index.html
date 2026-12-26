@@ -102,6 +102,9 @@ footer{margin-top:24px;font-size:12px;color:var(--mut)}
 .pill.done{background:var(--ok);color:#fff}.pill.cur{background:var(--acc);color:#fff;box-shadow:0 0 0 3px var(--acc2)}
 .sbar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
 .sbar .prog{flex:1;margin:0}
+.sbar a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;text-decoration:none;font-size:18px;color:var(--mut)}
+.btn.ok:disabled,.btn.bad:disabled{opacity:1}
+.btn.ok{color:var(--ink);font-weight:600}
 .sbar .prog>i{background:var(--ok);transition:width .3s}
 
 /* ---- layout: phones first, then tablets and laptops ---- */
@@ -377,7 +380,7 @@ function buildPlacement(){const items=[];
 VIEWS.place=function(){const P=ctx.P;const it=P.items[P.k];const word=it.p||E[it.i][0];
   return `<div class="top"><span>${t("placeTitle")}</span><span>${P.k+1} / ${P.items.length}</span></div><div class="prog"><i style="width:${P.k/P.items.length*100}%"></i></div>
   <div class="card ctr"><div class="mut small">${t("doYouKnow")}</div><div class="big">${esc(word)}</div></div>
-  <div class="row"><button class="btn sec" data-act="pAns" data-y="0" data-key="ArrowLeft"><span class="kbd">←</span>${t("dontKnow")}</button><button class="btn pri" data-act="pAns" data-y="1" data-key="ArrowRight"><span class="kbd">→</span>${t("know")}</button></div>`;};
+  <div class="row"><button class="btn sec" data-act="pAns" data-y="0" data-key="ArrowLeft"><span class="kbd" aria-hidden="true">←</span>${t("dontKnow")}</button><button class="btn pri" data-act="pAns" data-y="1" data-key="ArrowRight"><span class="kbd" aria-hidden="true">→</span>${t("know")}</button></div>`;};
 function startCheck(P){const byBand={};P.ans.forEach(a=>{if(a.i!==undefined&&a.y){(byBand[a.b]=byBand[a.b]||[]).push(a.i);}});
   const q=[];Object.keys(byBand).forEach(b=>pick(byBand[b],2).forEach(i=>q.push({i,b:+b})));
   P.check=shuffle(q);P.ck=0;P.cres=[];
@@ -485,7 +488,7 @@ VIEWS.task=function(){const c=ctx,i=c.i,x=W(i),task=c.task;let h=topBar(c.check?
   return h;};
 function bestIdx(cols,w){const k=cols.findIndex(c=>formIn(c).toLowerCase()===w.toLowerCase());return k>=0?k:0;}
 function optButtons(opts,label){const c=ctx;return `<div class="opts">`+opts.map((j,n)=>{let cls="btn";if(c.res){if(j===c.i)cls+=" ok";else if(j===c.chosen)cls+=" bad";}
-  return `<button class="${cls}" data-act="opt" data-j="${j}" data-k="${n+1}" ${c.res?"disabled":""}><span class="kbd">${n+1}</span>${label(j)}</button>`;}).join("")+(c.res?"":`<button class="btn sec" data-act="opt" data-j="-1" data-k="0"><span class="kbd">0</span>${t("idk")}</button>`)+`</div>`;}
+  return `<button class="${cls}" data-act="opt" data-j="${j}" data-k="${n+1}" ${c.res?"disabled":""}><span class="kbd" aria-hidden="true">${n+1}</span>${label(j)}</button>`;}).join("")+(c.res?"":`<button class="btn sec" data-act="opt" data-j="-1" data-k="0"><span class="kbd" aria-hidden="true">0</span>${t("idk")}</button>`)+`</div>`;}
 function feedback(i,res){const x=W(i);
   const head=res==="ok"?`<b>✅ ${t("correct")}</b>`:res==="almost"?`<b>✅ ${t("almost")}</b> ${esc(ctx.target)}`:`<b>❌ ${t("wrong")}</b> ${t("answerWas")} <b>${esc(x.w)}</b> — ${esc(x.uz)}`;
   const w=ws(i),stg=w&&(w.k==="l"||w.k==="m")?w.s:0;
