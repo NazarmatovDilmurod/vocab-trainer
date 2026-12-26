@@ -2,15 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a5bd9">
+<meta name="description" content="Learn the 3,766 most useful English words for IELTS, with Uzbek translations. 10 minutes a day.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233a5bd9'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAa%3C/text%3E%3C/svg%3E">
 <title>Dilmurod's IELTS | Vocabulary Trainer</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#e3e6ee;--acc:#3a5bd9;--acc2:#e8edff;--ok:#1f9d55;--okb:#e6f6ec;--bad:#d64545;--badb:#fdecec;--warn:#b7791f;--warnb:#fff6e0}
 @media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--ink:#e8ebf2;--mut:#9aa3b5;--line:#2c3340;--acc:#7c96ff;--acc2:#252d44;--ok:#4cc38a;--okb:#16301f;--bad:#ff7b7b;--badb:#3a1c1c;--warn:#f0b75a;--warnb:#3a2e14}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
-#app{max-width:560px;margin:0 auto;padding:12px 14px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#app{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+#app.wide{max-width:1040px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:6px 0}
 header h1{font-size:18px;margin:0;cursor:pointer}
 .tg{font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -90,9 +94,38 @@ footer{margin-top:24px;font-size:12px;color:var(--mut)}
 .dots i.f{background:var(--ok)}
 .party{font-size:54px;animation:pop .7s ease-out}
 @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.chart text.v{font:700 11px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--ink)}
+.chart text.d{font:500 11px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)}
+.chart text.g{font:600 10px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--ok)}
+.pills{display:flex;gap:6px;margin-bottom:10px;justify-content:center}
+.pill{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--line);color:var(--mut)}
+.pill.done{background:var(--ok);color:#fff}.pill.cur{background:var(--acc);color:#fff;box-shadow:0 0 0 3px var(--acc2)}
 .sbar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
 .sbar .prog{flex:1;margin:0}
 .sbar .prog>i{background:var(--ok);transition:width .3s}
+
+/* ---- layout: phones first, then tablets and laptops ---- */
+button,a,select,input{-webkit-tap-highlight-color:transparent}
+.btn{min-height:48px;transition:transform .08s,background .15s}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header h1{font-size:17px;line-height:1.25}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+.opts .btn{margin:0}
+.kbd{display:none}
+.card{box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.goalcard{border-color:var(--acc);border-width:2px}
+@media (max-width:360px){header h1 .mut{display:none}.big{font-size:26px}.tiles{grid-template-columns:1fr}}
+@media (min-width:600px){.opts{grid-template-columns:1fr 1fr}.opts .btn.sec{grid-column:1/-1}.card{padding:20px}header h1{font-size:19px}}
+@media (min-width:900px){
+  #app.wide .dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+  #app.wide .dash .card:first-child{margin-top:0}
+  #app.wide .col>.card:first-child{margin-top:0}
+  body{font-size:17px}
+}
+@media (hover:hover) and (pointer:fine){.kbd{display:inline-block;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:8px;font-family:monospace}
+  .btn:hover:not(:disabled){border-color:var(--acc)}.btn.pri:hover:not(:disabled){filter:brightness(1.08)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -148,7 +181,7 @@ reset:"Delete everything and start again",resetConfirm:"All your progress will b
 storageWarn:"This browser can’t save your progress. At the end of each session, tap “Save my progress”.",
 streak:"Days in a row",reviewsToday:"Reviews today",dueTomorrow:"To review tomorrow",accuracy:"Correct answers (7 days)",
 search:"Type an English or Uzbek word",stNew:"new",stLearn:"learning",stMast:"learned",stKnown:"known",
-streakT:"Your streak",streakDone:"You practiced today. See you tomorrow!",goalDoneSub:"Come back tomorrow to keep your streak.",covLine:"You can read about {p}% of the words in everyday English.",nextMile:"Next goal: {p}%",allMiles:"You passed every goal. Amazing!",legKnow:"Know",legLearn:"Learning",legNew:"New",strength:"How well you know it",inRow:"in a row",day:"day",days:"days",streakKeep:"Practice every day to keep it. One missed day is OK.",streakStart:"Practice today to start your streak.",todayGoal:"Today’s goal",reviewsW:"reviews",newW:"new words",about:"about",min:"min",goalDone:"Done for today. Great work!",practiceMore:"Check for more",wordsKnown:"Words you know",covShort:"Everyday English",covSub:"you can read (estimate)",weekT:"This week",learnedWell:"Learned well",learnedSub:"words",credit:"Word lists: NGSL and NAWL by Browne, Culligan & Phillips, CC BY-SA 4.0.",
+streakT:"Your streak",stageN:"Stage {n} of {of}",st1:"The 500 most common words",st2:"The next 500 words",st3:"Words 1,001 to 1,500",st4:"Words 1,501 to 2,000",st5:"The rest of the everyday words",st6:"Academic words for IELTS, part 1",st7:"Academic words for IELTS, part 2",wordsDone:"words done",stageReward:"Finish this stage and you will know the words in about {p}% of everyday English.",stageRewardA:"These words are common in IELTS Reading and Writing.",allStages:"You finished every stage. Amazing!",weekChart:"Study time this week",weekChartSub:"Minutes you studied each day. Your daily goal is {g} minutes.",goalLine:"Goal",weekTotal:"Total: {m} min this week. Goal reached: {d} of 7 days.",streakDone:"You practiced today. See you tomorrow!",goalDoneSub:"Come back tomorrow to keep your streak.",covLine:"You can read about {p}% of the words in everyday English.",nextMile:"Next goal: {p}%",allMiles:"You passed every goal. Amazing!",legKnow:"Know",legLearn:"Learning",legNew:"New",strength:"How well you know it",inRow:"in a row",day:"day",days:"days",streakKeep:"Practice every day to keep it. One missed day is OK.",streakStart:"Practice today to start your streak.",todayGoal:"Today’s goal",reviewsW:"reviews",newW:"new words",about:"about",min:"min",goalDone:"Done for today. Great work!",practiceMore:"Check for more",wordsKnown:"Words you know",covShort:"Everyday English",covSub:"you can read (estimate)",weekT:"This week",learnedWell:"Learned well",learnedSub:"words",credit:"Word lists: NGSL and NAWL by Browne, Culligan & Phillips, CC BY-SA 4.0.",
 listen:"Listen",newMeaning:"New meaning",knownMeaning:"You know this meaning",alreadyKnowMeaning:"I already know this meaning",alsoMeans:"also",forms:"Word family",cols:"Common phrases",ex:"Example",level:"Step",of:"of",placementDone:"Test taken",placementNot:"Test not taken"}
 };
 
@@ -248,7 +281,7 @@ const app=$("#app");
 const TG_URL="https://t.me/dilmurod_nazarmatov";
 function frame(inner,opts){opts=opts||{};
   return `<header><h1 data-act="home">${esc(t("brand"))} <span class="mut" style="font-weight:500">| ${t("sub")}</span></h1><a class="tg" href="${TG_URL}" target="_blank" rel="noopener">@dilmurod_nazarmatov</a></header>${inner}<footer><a href="${TG_URL}" target="_blank" rel="noopener">${t("tg")}: @dilmurod_nazarmatov</a><div style="margin-top:6px">${t("credit")}</div></footer>`;}
-function render(){document.documentElement.lang="en";const f=VIEWS[view]||VIEWS.home;app.innerHTML=frame(f());const a=app.querySelector("[autofocus]");if(a)a.focus();window.scrollTo(0,0);}
+function render(){document.documentElement.lang="en";const f=VIEWS[view]||VIEWS.home;app.className=view==="home"?"wide":"";app.innerHTML=frame(f());const a=app.querySelector("[autofocus]");if(a)a.focus();window.scrollTo(0,0);}
 function go(v,c){view=v;ctx=c||{};render();}
 
 const VIEWS={};
@@ -270,6 +303,31 @@ function weekRow(){const names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];let h
     h+=`<div class="wd ${on?"on":""} ${free?"free":""} ${k===0?"today":""}"><i>${on?"✓":""}</i>${names[new Date(ts).getDay()]}</div>`;}
   return `<div class="week">${h}</div>`;}
 const MILES=[0.5,0.7,0.8,0.9];
+/* Sequential stages: one chunk of words at a time, most useful first. A word counts as done when known or past the 3-day review. */
+const STAGES=[[0,500,"st1"],[500,1000,"st2"],[1000,1500,"st3"],[1500,2000,"st4"],[2000,NN,"st5"],[NN,NN+480,"st6"],[NN+480,NT,"st7"]];
+function isDone(i){const w=ws(i);return !!w&&(w.k==="a"||w.k==="k"||w.k==="m"||(w.k==="l"&&w.s>=3));}
+function stageInfo(){const out=STAGES.map(([a,b,k])=>{let d=0;for(let i=a;i<b;i++)if(isDone(i))d++;return {a,b,k,d,n:b-a};});
+  let cur=out.findIndex(x=>x.d<x.n);return {out,cur};}
+function covAt(end){let c=0;for(let i=0;i<Math.min(end,NN);i++)c+=COVW(i);return Math.round(c*100);}
+function stageCard(){const {out,cur}=stageInfo();
+  const pills=out.map((x,j)=>`<span class="pill ${x.d>=x.n?"done":j===cur?"cur":""}">${x.d>=x.n?"✓":j+1}</span>`).join("");
+  if(cur<0)return `<div class="card ctr"><div class="party">🏆</div><b>${t("allStages")}</b><div class="pills">${pills}</div></div>`;
+  const x=out[cur],f=x.d/x.n;
+  const reward=x.b<=NN?t("stageReward").replace("{p}",covAt(x.b)):t("stageRewardA");
+  return `<div class="card"><div class="pills">${pills}</div><b>📖 ${t("stageN").replace("{n}",cur+1).replace("{of}",out.length)}: ${t(x.k)}</b>
+   <div class="bar ok" style="height:16px;margin:10px 0 6px"><i style="width:${(f*100).toFixed(1)}%"></i></div>
+   <div><b>${x.d}</b> / ${x.n} ${t("wordsDone")} · ${Math.round(f*100)}%</div><div class="small mut">${reward}</div></div>`;}
+function goalMin(){return Math.max(5,Math.round((S.quota*35+S.quota*4*8)/60));}
+function weekChart(){const g=goalMin();const today=new Date(now());const dow=(today.getDay()+6)%7;const mon=now()-dow*DAY;
+  const days=[...Array(7)].map((_,k)=>{const ts=mon+k*DAY,l=S.log[dayStr(ts)]||{};return {k,ts,m:Math.round((l.ms||0)/60000),fut:k>dow};});
+  const top=Math.max(g*1.4,...days.map(d=>d.m),1);const H=110,W=300,bw=26,gap=(W-7*bw)/7;const gy=H-(g/top)*H;
+  let total=0,hit=0;const bars=days.map(d=>{total+=d.m;if(d.m>=g)hit++;const h=Math.max(d.m?4:0,(d.m/top)*H),x=gap/2+d.k*(bw+gap);
+    const col=d.m>=g?"var(--ok)":d.k===dow?"var(--acc)":"var(--lrn)";
+    return `<rect x="${x.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="5" fill="${d.fut?"var(--line)":col}"/>${d.m?`<text class="v" x="${(x+bw/2).toFixed(1)}" y="${(H-h-4).toFixed(1)}" text-anchor="middle">${d.m}</text>`:""}<text class="d" x="${(x+bw/2).toFixed(1)}" y="${H+15}" text-anchor="middle" ${d.k===dow?'font-weight="700"':''}>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][d.k]}</text>`;}).join("");
+  return `<div class="card"><b>📊 ${t("weekChart")}</b><div class="small mut">${t("weekChartSub").replace("{g}",g)}</div>
+   <svg class="chart" viewBox="0 -14 ${W} ${H+34}" width="100%" role="img" aria-label="${t("weekChart")}">${bars}
+   <line x1="0" x2="${W}" y1="${gy.toFixed(1)}" y2="${gy.toFixed(1)}" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 4"/><text class="g" x="${W}" y="${(gy-4).toFixed(1)}" text-anchor="end">${t("goalLine")} ${g} ${t("min")}</text></svg>
+   <div class="small">${t("weekTotal").replace("{m}",total).replace("{d}",hit)}</div></div>`;}
 VIEWS.home=function(){
   if(!S.placement) return placementIntro();
   if(!S.planSet) return planView();
@@ -282,22 +340,24 @@ VIEWS.home=function(){
   const nextMile=MILES.find(m=>cov<m);
   const needBackup=(now()-(S.lastBackup||S.created))>7*DAY && st.learning+st.mastered>20;
   return `${storageOK?"":`<div class="fb warn">${t("storageWarn")}</div>`}
-  <div class="card"><div class="hero"><div class="flame ${sk?"":"off"}">🔥</div><div><div class="streakN">${sk} ${sk===1?t("day"):t("days")}</div>
-   <div class="small mut">${sk?(active(dayStr())?t("streakDone"):t("streakKeep")):t("streakStart")}</div></div></div>${weekRow()}</div>
-  <div class="card"><div class="goal">${ring(P.done,P.total)}<div class="txt"><b>${t("todayGoal")}</b>
+  <div class="dash"><div class="col">
+  <div class="card goalcard"><div class="goal">${ring(P.done,P.total)}<div class="txt"><b>${t("todayGoal")}</b>
    <div>${doneToday?t("goalDone"):`${P.revLeft} ${t("reviewsW")} + ${P.newLeft} ${t("newW")}`}</div>
    <div class="small mut">${doneToday?t("goalDoneSub"):`⏱ ${t("about")} ${mins} ${t("min")}`}</div></div></div>
    <button class="btn pri" data-act="study">${doneToday?t("practiceMore"):(P.done?t("cont"):t("start"))}</button></div>
-  <div class="card"><b>📖 ${t("covShort")}</b><div class="small mut">${t("covLine").replace("{p}",Math.round(cov*100))}</div>
-   <div class="covbar"><i style="width:${Math.min(100,cov*100).toFixed(1)}%"></i>${MILES.map(m=>`<div class="mile ${cov>=m?"hit":""}" style="left:${m*100}%">${cov>=m?"★":""}${m*100}%</div>`).join("")}</div>
-   <div class="small">${nextMile?t("nextMile").replace("{p}",nextMile*100):t("allMiles")}</div></div>
+  <div class="card"><div class="hero"><div class="flame ${sk?"":"off"}">🔥</div><div><div class="streakN">${sk} ${sk===1?t("day"):t("days")}</div>
+   <div class="small mut">${sk?(active(dayStr())?t("streakDone"):t("streakKeep")):t("streakStart")}</div></div></div>${weekRow()}</div>
+  ${stageCard()}
+  </div><div class="col">
+  ${weekChart()}
   <div class="card"><b>🧠 ${t("wordsKnown")}: ${kn.toLocaleString()} <span class="mut" style="font-weight:400">/ ${NT.toLocaleString()}</span></b>
    <div class="stack"><i style="width:${pct(kn)};background:var(--ok)"></i><i style="width:${pct(learning)};background:var(--lrn)"></i></div>
    <div class="leg"><span style="--c:var(--ok)">${t("legKnow")} ${kn}</span><span style="--c:var(--lrn)">${t("legLearn")} ${learning}</span><span style="--c:var(--line)">${t("legNew")} ${Math.max(0,NT-kn-learning)}</span></div></div>
   <div class="tiles"><div class="tile"><span class="em">📅</span><span class="small mut"> ${t("weekT")}</span><b>${wk}</b><span class="small mut">${t("newW")}</span></div>
    <div class="tile"><span class="em">⭐</span><span class="small mut"> ${t("learnedWell")}</span><b>${st.mastered}</b><span class="small mut">${t("learnedSub")}</span></div></div>
   ${needBackup?`<div class="fb warn small">💾 ${t("backupNudge")} <a href="#" data-act="export">${t("save")}</a></div>`:""}
-  <button class="btn sec" data-act="go" data-v="settings">⚙️ ${t("settings")}</button>`;
+  <button class="btn sec" data-act="go" data-v="settings">⚙️ ${t("settings")}</button>
+  </div></div>`;
 };
 function counts(){let learning=0,mastered=0,known=0,nawl=0,ngslKnown=0;for(const id in S.words){const w=S.words[id];const i=+id;if(i>=NT)continue;
   if(w.k==="l")learning++;else if(w.k==="m")mastered++;else known++;
@@ -316,7 +376,7 @@ function buildPlacement(){const items=[];
 VIEWS.place=function(){const P=ctx.P;const it=P.items[P.k];const word=it.p||E[it.i][0];
   return `<div class="top"><span>${t("placeTitle")}</span><span>${P.k+1} / ${P.items.length}</span></div><div class="prog"><i style="width:${P.k/P.items.length*100}%"></i></div>
   <div class="card ctr"><div class="mut small">${t("doYouKnow")}</div><div class="big">${esc(word)}</div></div>
-  <div class="row"><button class="btn sec" data-act="pAns" data-y="0">${t("dontKnow")}</button><button class="btn pri" data-act="pAns" data-y="1">${t("know")}</button></div>`;};
+  <div class="row"><button class="btn sec" data-act="pAns" data-y="0" data-key="ArrowLeft"><span class="kbd">←</span>${t("dontKnow")}</button><button class="btn pri" data-act="pAns" data-y="1" data-key="ArrowRight"><span class="kbd">→</span>${t("know")}</button></div>`;};
 function startCheck(P){const byBand={};P.ans.forEach(a=>{if(a.i!==undefined&&a.y){(byBand[a.b]=byBand[a.b]||[]).push(a.i);}});
   const q=[];Object.keys(byBand).forEach(b=>pick(byBand[b],2).forEach(i=>q.push({i,b:+b})));
   P.check=shuffle(q);P.ck=0;P.cres=[];
@@ -327,8 +387,8 @@ VIEWS.pcheck=function(){const P=ctx.P;const q=P.check[P.ck];
   return `<div class="top"><span>${t("checkTitle")}</span><span>${P.ck+1} / ${P.check.length}</span></div><div class="prog"><i style="width:${P.ck/P.check.length*100}%"></i></div>
   ${P.ck===0?`<p class="mut small">${t("checkIntro")}</p>`:""}
   <div class="card ctr"><div class="big">${esc(E[q.i][0])}</div><div class="mut small">${t("chooseMeaning")}</div></div>
-  ${q.opts.map(j=>`<button class="btn" data-act="pCk" data-j="${j}">${esc(firstSense(E[j][2]))}</button>`).join("")}
-  <button class="btn sec" data-act="pCk" data-j="-1">${t("idk")}</button>`;};
+  <div class="opts">${q.opts.map(j=>`<button class="btn" data-act="pCk" data-j="${j}">${esc(firstSense(E[j][2]))}</button>`).join("")}
+  <button class="btn sec" data-act="pCk" data-j="-1">${t("idk")}</button></div>`;};
 function finishPlacement(P){
   const ps=P.ans.filter(a=>a.p!==undefined),fa=ps.length?ps.filter(a=>a.y).length/ps.length:0;
   const cAll=P.cres.length?P.cres.filter(c=>c.ok).length/P.cres.length:1;
@@ -423,8 +483,8 @@ VIEWS.task=function(){const c=ctx,i=c.i,x=W(i),task=c.task;let h=topBar(c.check?
   if(c.res)h+=feedback(i,c.res);
   return h;};
 function bestIdx(cols,w){const k=cols.findIndex(c=>formIn(c).toLowerCase()===w.toLowerCase());return k>=0?k:0;}
-function optButtons(opts,label){const c=ctx;return opts.map(j=>{let cls="btn";if(c.res){if(j===c.i)cls+=" ok";else if(j===c.chosen)cls+=" bad";}
-  return `<button class="${cls}" data-act="opt" data-j="${j}" ${c.res?"disabled":""}>${label(j)}</button>`;}).join("")+(c.res?"":`<button class="btn sec" data-act="opt" data-j="-1">${t("idk")}</button>`);}
+function optButtons(opts,label){const c=ctx;return `<div class="opts">`+opts.map((j,n)=>{let cls="btn";if(c.res){if(j===c.i)cls+=" ok";else if(j===c.chosen)cls+=" bad";}
+  return `<button class="${cls}" data-act="opt" data-j="${j}" data-k="${n+1}" ${c.res?"disabled":""}><span class="kbd">${n+1}</span>${label(j)}</button>`;}).join("")+(c.res?"":`<button class="btn sec" data-act="opt" data-j="-1" data-k="0"><span class="kbd">0</span>${t("idk")}</button>`)+`</div>`;}
 function feedback(i,res){const x=W(i);
   const head=res==="ok"?`<b>✅ ${t("correct")}</b>`:res==="almost"?`<b>✅ ${t("almost")}</b> ${esc(ctx.target)}`:`<b>❌ ${t("wrong")}</b> ${t("answerWas")} <b>${esc(x.w)}</b> — ${esc(x.uz)}`;
   const w=ws(i),stg=w&&(w.k==="l"||w.k==="m")?w.s:0;
@@ -518,6 +578,25 @@ app.addEventListener("click",ev=>{const el=ev.target.closest("[data-act]");if(!e
   case "reset":if(confirm(t("resetConfirm"))){S=blankState();ORDER=null;save();go("home");}break;
   }});
 
+/* ---------- active study time ----------
+   Time counts while the page is open and visible, including thinking time, but only up to IDLE after the last tap, click, key or scroll.
+   If the learner comes back after a longer gap, the waiting time since their last action is not counted. Hidden tab = clock stops. */
+const IDLE=2*MIN;
+let lastAct=now(),pending=0,lastTick=now();
+function commitTime(ms){if(ms<=0||!S.placement)return;const l=L();l.ms=(l.ms||0)+ms;save();}
+function onAct(){const n=now();const gap=n-lastAct;if(gap<=IDLE)commitTime(pending+(n-lastTick));pending=0;lastAct=n;lastTick=n;}
+function tick(){const n=now();if(document.visibilityState==="hidden"){lastTick=n;return;}
+  if(n-lastAct<=IDLE){pending+=n-lastTick;if(pending>=15000){commitTime(pending);pending=0;}}
+  lastTick=n;}
+["pointerdown","keydown","scroll","touchstart","wheel"].forEach(e=>window.addEventListener(e,onAct,{passive:true,capture:true}));
+document.addEventListener("visibilitychange",()=>{const n=now();if(document.visibilityState==="hidden"){if(n-lastAct<=IDLE)commitTime(pending+(n-lastTick));pending=0;}else{lastAct=n;}lastTick=n;});
+setInterval(tick,5000);
+/* Laptop keyboard: 1-4 pick an answer, 0 = I don't know, Enter = next, ←/→ in the level test. */
+document.addEventListener("keydown",ev=>{if(ev.target&&(ev.target.tagName==="INPUT"||ev.target.tagName==="SELECT"))return;if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  let el=null;if(/^[0-4]$/.test(ev.key))el=app.querySelector(`[data-act="opt"][data-k="${ev.key}"]:not(:disabled)`);
+  else if(ev.key==="ArrowLeft"||ev.key==="ArrowRight")el=app.querySelector(`[data-key="${ev.key}"]`);
+  else if(ev.key==="Enter")el=app.querySelector('[data-act="nextQ"],[data-act="matchNext"],[data-act="newGotIt"]');
+  if(el){ev.preventDefault();el.click();}});
 load();render();
 </script>
 </body>
