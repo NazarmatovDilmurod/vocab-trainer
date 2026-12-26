@@ -4,10 +4,10 @@ import { escapeHtml as e, formatMinute } from './util.js';
 const name = (user) => e(user?.first_name || 'there');
 
 const trainerBody = (remindMin) =>
-  `Here's your vocabulary trainer. Start with the level test, then learn a few words every day.\n\n` +
+  `Here's your vocabulary trainer.\n\n` +
   (remindMin === null || remindMin === undefined
     ? `Want a daily reminder? Send /time.`
-    : `⏰ I'll remind you every day at <b>${formatMinute(remindMin)}</b> (Tashkent time). Change it with /time.`);
+    : `⏰ I'll remind you every day at ${formatMinute(remindMin)}. You can change it with /time.`);
 
 export const T = {
   welcome: (user, remindMin) => `You're all set, ${name(user)}! 🎉\n\n` + trainerBody(remindMin),
