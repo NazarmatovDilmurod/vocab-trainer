@@ -120,7 +120,7 @@ header h1{font-size:17px;line-height:1.2;margin:0}.brand{display:block}.subt{dis
 @media (min-width:900px){
   #app.wide .dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
   #app.wide .dash .card:first-child{margin-top:0}
-  #app.wide .col>.card:first-child{margin-top:0}
+  #app.wide .dcol>.card:first-child{margin-top:0}
   body{font-size:17px}
 }
 @media (hover:hover) and (pointer:fine){.kbd{display:inline-block;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-right:8px;font-family:monospace}
@@ -340,7 +340,7 @@ VIEWS.home=function(){
   const nextMile=MILES.find(m=>cov<m);
   const needBackup=(now()-(S.lastBackup||S.created))>7*DAY && st.learning+st.mastered>20;
   return `${storageOK?"":`<div class="fb warn">${t("storageWarn")}</div>`}
-  <div class="dash"><div class="col">
+  <div class="dash"><div class="dcol">
   <div class="card goalcard"><div class="goal">${ring(P.done,P.total)}<div class="txt"><b>${t("todayGoal")}</b>
    <div>${doneToday?t("goalDone"):`${P.revLeft} ${t("reviewsW")} + ${P.newLeft} ${t("newW")}`}</div>
    <div class="small mut">${doneToday?t("goalDoneSub"):`⏱ ${t("about")} ${mins} ${t("min")}`}</div></div></div>
@@ -348,7 +348,7 @@ VIEWS.home=function(){
   <div class="card"><div class="hero"><div class="flame ${sk?"":"off"}">🔥</div><div><div class="streakN">${sk} ${sk===1?t("day"):t("days")}</div>
    <div class="small mut">${sk?(active(dayStr())?t("streakDone"):t("streakKeep")):t("streakStart")}</div></div></div>${weekRow()}</div>
   ${stageCard()}
-  </div><div class="col">
+  </div><div class="dcol">
   ${weekChart()}
   <div class="card"><b>🧠 ${t("wordsKnown")}: ${kn.toLocaleString()} <span class="mut" style="font-weight:400">/ ${NT.toLocaleString()}</span></b>
    <div class="stack"><i style="width:${pct(kn)};background:var(--ok)"></i><i style="width:${pct(learning)};background:var(--lrn)"></i></div>
