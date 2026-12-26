@@ -70,9 +70,10 @@ if [ -z "$(curl -sS "$API/getMyDescription" | jq -r '.result.description // ""')
   curl -sS -X POST "$API/setMyDescription" -H 'content-type: application/json' \
     -d '{"description":"Free IELTS vocabulary trainer: 3,766 essential words with Uzbek meanings, a level test and smart daily reviews. Tap Start to get access."}' >/dev/null
 fi
-if [ -z "$(curl -sS "$API/getMyShortDescription" | jq -r '.result.short_description // ""')" ]; then
-  curl -sS -X POST "$API/setMyShortDescription" -H 'content-type: application/json' \
-    -d '{"short_description":"Your free IELTS vocabulary trainer, with daily reminders."}' >/dev/null
-fi
+# The bio on the bot's profile (Telegram allows 120 characters).
+SHORT_DESC="10 minutes a day to the 3,766 words behind 90%+ of everyday English. Free trainer by Dilmurod, IELTS 9.0 ×2."
+RES=$(curl -sS -X POST "$API/setMyShortDescription" -H 'content-type: application/json' \
+  -d "$(jq -n --arg d "$SHORT_DESC" '{short_description: $d}')")
+[ "$(echo "$RES" | jq -r '.ok')" = "true" ] || echo "::warning::Could not set the bot's bio: $(echo "$RES" | jq -r '.description')"
 
 echo "Done. Open @$(echo "$ME" | jq -r '.result.username') in Telegram and press Start."
