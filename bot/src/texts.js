@@ -104,7 +104,7 @@ export const T = {
       `⚙️ <b>Settings</b>\n\n` +
       `🔒 Must join for access: <b>${title(s.required_chat)}</b>\n` +
       `✅ Auto-approve join requests: <b>${title(s.approve_chat)}</b>\n` +
-      `👋 Welcome message after approval: <b>${s.welcome_dm === '1' ? 'on' : 'off'}</b>\n\n` +
+      `👋 Welcome message to new members: <b>${s.welcome_dm === '0' ? 'off' : 'on'}</b>${s.welcome_msg ? ' (your own text)' : ' (default text)'}\n\n` +
       (chans.length
         ? `Channels where I'm an admin: ${chans.map((c) => e(c.title || c.username || c.id)).join(', ')}`
         : `I'm not an admin in any channel yet. Add me as an admin to your channel and I'll message you here.`)
@@ -112,8 +112,7 @@ export const T = {
   },
   pickChannel: (what) => `Which channel should I use ${what}?`,
   welcomeHelp:
-    `When it's on, everyone I approve gets a short message from me with a button to the trainer, ` +
-    `even if they never started the bot.`,
+    `When it's on, everyone who asks to join gets your welcome message with a button that starts the bot.`,
 
   addedAsAdmin: (chat, canInvite) =>
     `I'm now an admin in <b>${e(chat.title || chat.username || chat.id)}</b>. What should I use it for?` +
@@ -130,7 +129,24 @@ export const T = {
     `⚠️ I couldn't approve a join request in <b>${e(title)}</b>: ${e(reason)}. ` +
     `Make sure I'm an admin there with the right to invite users.`,
 
-  welcomeDm: `Welcome to the channel! 👋 Your free IELTS vocabulary trainer is one tap away.`,
+  welcomeDm:
+    `Welcome to the channel! 👋\n\n` +
+    `Here's a gift for you: a free vocabulary trainer with the 3,766 most useful English words, ` +
+    `Uzbek meanings and short daily reviews.\n\n` +
+    `Tap the button below to get it.`,
+
+  welcomeCurrent: (custom) =>
+    custom ? `This is the welcome message new members get now:` : `New members get this default welcome message now:`,
+  welcomeAsk:
+    `Send me the new welcome message. Text, a photo, a video or a GIF with a caption all work, and ` +
+    `bold, italics and links are kept. I'll add the "Get the free trainer" button under it.\n\n` +
+    `Send /cancel to keep the current one.`,
+  welcomeWrongType: `I can use text, a photo, a video, a GIF or a file. Send one of those, or /cancel.`,
+  welcomePreview: `Here's how new members will see it:`,
+  welcomeConfirm: `Save this as the welcome message?`,
+  welcomeSaved: `✅ Saved. Everyone who asks to join your channel gets this message from now on.`,
+  welcomeReset: `Done. New members get the default welcome message again.`,
+  welcomeKept: `Okay, the welcome message stays as it was.`,
 };
 
 export const BTN = {
@@ -138,7 +154,7 @@ export const BTN = {
   join: (url) => ({ text: '➡️ Join the channel', url }),
   joined: { text: "✅ I've joined", callback_data: 'check' },
   changeTime: { text: '⏰ Change time', callback_data: 'time:menu' },
-  getTrainer: (url) => ({ text: '📚 Get the trainer', url }),
+  getTrainer: (url) => ({ text: '🎁 Get the free trainer', url }),
 };
 
 export function kb(...rows) {

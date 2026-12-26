@@ -75,6 +75,7 @@ export const ADMIN_COMMANDS = [
   { command: 'stats', description: 'Users and activity' },
   { command: 'broadcast', description: 'Message all users' },
   { command: 'settings', description: 'Channels and options' },
+  { command: 'welcome', description: 'Change the welcome message' },
   { command: 'time', description: 'Change reminder time' },
   { command: 'help', description: 'What I can do' },
 ];

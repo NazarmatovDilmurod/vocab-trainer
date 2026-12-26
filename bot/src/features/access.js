@@ -1,7 +1,7 @@
 // /start: check channel membership, hand out the trainer link, register for reminders.
 import { T, BTN, kb } from '../texts.js';
 import { getSetting, getChannel, setInviteLink, updateUser } from '../db.js';
-import { alertOwner } from '../context.js';
+import { alertOwner, isAdmin, showAdminCommands } from '../context.js';
 import { tashkentDate } from '../util.js';
 import { TelegramError } from '../telegram.js';
 
@@ -61,6 +61,7 @@ async function requiredChannel(c) {
 }
 
 export async function start(c, msg, user) {
+  if (await isAdmin(c, user.id)) await showAdminCommands(c, user.id); // keeps the owner's menu current
   const chat = await requiredChannel(c);
   if (!chat) return grantAccess(c, user);
 

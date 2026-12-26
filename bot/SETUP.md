@@ -15,11 +15,11 @@ The command menu and description are filled in automatically when the bot is dep
 
 1. Sign up at **dash.cloudflare.com** (free plan, no card needed).
 2. In the left menu, open **Workers & Pages** once. If it asks you to choose a subdomain, pick any name.
-3. Go to **My Profile** (top right) → **API Tokens** → **Create Token**.
-4. Next to **Edit Cloudflare Workers**, press **Use template**.
-5. Under **Permissions**, check for **Account · D1 · Edit**. If it isn't listed, press **+ Add more** and add it.
-6. **Account Resources:** your account. **Zone Resources:** All zones.
-7. Press **Continue to summary** → **Create Token**, and keep that page open.
+3. Click the person icon (top right) → **Profile** → **API Tokens** → **Create Token**.
+4. Click the **Edit Cloudflare Workers** row.
+5. Tap the pencil on **Account policy** and check for **D1**. If it's missing, add it and choose **Edit**.
+6. If the **Zone policy** says "Choose a zone resource", change **Specific zone** to **All zones**.
+7. Keep **No expiration**, then **Continue to summary** → **Create Token** → **Copy**.
 
 ## 3. Save both tokens in GitHub
 
@@ -46,9 +46,16 @@ Join requests only arrive from invite links that have **Request admin approval**
 
 ## Your commands
 
-- `/settings`: which channel is checked, which one is auto-approved, and the optional welcome message for approved members.
+- `/settings`: which channel is checked, which one is auto-approved, and the welcome message on or off.
 - `/stats`: users, people with reminders on, new this week, approvals this week.
 - `/broadcast`: send any message to all users. You see a preview and confirm before anything goes out.
+- `/welcome`: change the message new members get. Send text, a photo, a video or a GIF; bold, italics and links are kept. You see a preview before it's saved.
+
+## The welcome message
+
+Everyone who asks to join the auto-approve channel and has never used the bot gets your welcome message, with a **Get the free trainer** button. The button starts the bot, so everyone who takes the trainer can get reminders and broadcasts later. Turn it off in `/settings`.
+
+Telegram only lets a bot message people who asked to join, so people who join a public channel with one tap get nothing. To reach them too, use invite links with **Request admin approval** in ads, and put the bot's link in your channel's pinned post and bio.
 
 ## Tracking your ads
 

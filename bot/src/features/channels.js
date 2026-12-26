@@ -1,5 +1,5 @@
 // Channel admin events: the bot being made an admin, and join requests to approve.
-import { T, BTN, kb } from '../texts.js';
+import { T, kb } from '../texts.js';
 import {
   upsertChannel,
   getSetting,
@@ -10,7 +10,8 @@ import {
   recordApproval,
   getChannel,
 } from '../db.js';
-import { ownerId, isAdmin, alertOwner, botUsername, showAdminCommands } from '../context.js';
+import { ownerId, isAdmin, alertOwner, showAdminCommands } from '../context.js';
+import { sendWelcome, welcomeEnabled } from './welcome.js';
 import { grantAccess } from './access.js';
 import { TelegramError } from '../telegram.js';
 
@@ -65,6 +66,18 @@ export async function onJoinRequest(c, req) {
   const approveChat = await getSetting(c.db, 'approve_chat');
   if (String(approveChat) !== String(chat.id)) return;
 
+  const user = await getUser(c.db, from.id);
+
+  // Telegram lets the bot write to someone who never started it only until their request
+  // is approved, so the welcome goes out first. Its button starts the bot.
+  if (!user && (await welcomeEnabled(c))) {
+    try {
+      await sendWelcome(c, userChatId);
+    } catch (err) {
+      console.warn('welcome message failed', err.message);
+    }
+  }
+
   try {
     await c.tg.call('approveChatJoinRequest', { chat_id: chat.id, user_id: from.id });
   } catch (err) {
@@ -77,24 +90,15 @@ export async function onJoinRequest(c, req) {
   }
   await recordApproval(c.db, from.id, chat.id, c.now());
 
-  // Someone who started the bot and needed this channel: give them the trainer right away.
-  const user = await getUser(c.db, from.id);
-  const required = await getSetting(c.db, 'required_chat');
-  if (user && !user.blocked && String(required) === String(chat.id)) {
-    try {
-      await grantAccess(c, user, { justJoined: true });
-    } catch (err) {
-      console.warn('could not send trainer after approval', err.message);
-    }
-    return;
-  }
-
-  if ((await getSetting(c.db, 'welcome_dm')) === '1' && !user) {
-    try {
-      const bot = await botUsername(c);
-      await c.tg.sendMessage(userChatId, T.welcomeDm, kb([BTN.getTrainer(`https://t.me/${bot}?start=channel`)]));
-    } catch (err) {
-      console.warn('welcome message failed', err.message);
+  // Someone who already started the bot: give them the trainer right away.
+  if (user && !user.blocked) {
+    const required = await getSetting(c.db, 'required_chat');
+    if (String(required) === String(chat.id) || !user.verified) {
+      try {
+        await grantAccess(c, user, { justJoined: true });
+      } catch (err) {
+        console.warn('could not send trainer after approval', err.message);
+      }
     }
   }
 }

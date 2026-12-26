@@ -5,12 +5,13 @@ import reminders from './features/reminders.js';
 import info from './features/info.js';
 import admin, { onBroadcastMessage } from './features/admin.js';
 import { onMyChatMember, onJoinRequest } from './features/channels.js';
+import welcome, { onWelcomeMessage } from './features/welcome.js';
 import { upsertUser } from './db.js';
 import { isAdmin } from './context.js';
 import { T } from './texts.js';
 import { cleanSource } from './util.js';
 
-const FEATURES = [access, reminders, info, admin];
+const FEATURES = [access, reminders, info, admin, welcome];
 
 const COMMANDS = Object.assign({}, ...FEATURES.map((f) => f.commands || {}));
 const CALLBACKS = FEATURES.flatMap((f) => f.callbacks || []);
@@ -39,8 +40,9 @@ async function onMessage(c, msg) {
     if (handler) return handler(c, msg, user, cmd.args);
     return c.tg.sendMessage(user.id, T.unknown);
   }
-  if (user.state === 'await_broadcast' && (await isAdmin(c, user.id))) {
-    return onBroadcastMessage(c, msg, user);
+  if (user.state && (await isAdmin(c, user.id))) {
+    if (user.state === 'await_broadcast') return onBroadcastMessage(c, msg, user);
+    if (user.state === 'await_welcome') return onWelcomeMessage(c, msg, user);
   }
   return c.tg.sendMessage(user.id, T.unknown);
 }

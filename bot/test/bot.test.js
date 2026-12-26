@@ -151,20 +151,103 @@ test('join requests to the approve channel are approved, and a waiting learner g
   assert.equal((await getUser(b.db, LEARNER.id)).verified, 1);
 });
 
-test('the welcome message after approval is off by default and can be turned on', async () => {
+test('someone who never started the bot gets the welcome before approval, with a button that starts the bot', async () => {
   const b = await configured();
   const stranger = user(555, 'Bobur');
   await b.send(joinRequest(stranger));
+  const order = b.tg.calls.map((x) => x.method).filter((m) => m === 'sendMessage' || m === 'approveChatJoinRequest');
+  assert.deepEqual(order, ['sendMessage', 'approveChatJoinRequest']);
+  const dm = b.tg.last();
+  assert.equal(dm.params.chat_id, 555);
+  assert.match(dm.params.text, /free vocabulary trainer/);
+  assert.deepEqual(buttons(dm), [{ text: '🎁 Get the free trainer', url: 'https://t.me/test_vocab_bot?start=welcome' }]);
+});
+
+test('pressing the welcome button records where they came from and gives the trainer', async () => {
+  const b = await configured({ handlers: { getChatMember: () => ({ status: 'member' }) } });
+  await b.send(joinRequest(user(556)));
+  await b.send(message(user(556), '/start welcome'));
+  assert.match(b.tg.last().params.text, /You're all set/);
+  assert.equal((await getUser(b.db, 556)).source, 'welcome');
+});
+
+test('the welcome message can be turned off', async () => {
+  const b = await configured();
+  await b.send(callback(OWNER, 'set:welcome'));
+  assert.equal(await getSetting(b.db, 'welcome_dm'), '0');
+  b.tg.reset();
+  await b.send(joinRequest(user(557)));
   assert.equal(b.tg.sent('approveChatJoinRequest').length, 1);
   assert.equal(b.tg.sent().length, 0);
+});
 
-  await b.send(callback(OWNER, 'set:welcome'));
-  assert.equal(await getSetting(b.db, 'welcome_dm'), '1');
+test('a known learner who joins gets the trainer, not the welcome', async () => {
+  const b = await configured({ handlers: { getChatMember: () => ({ status: 'left' }) } });
+  await b.send(message(LEARNER, '/start'));
   b.tg.reset();
-  await b.send(joinRequest(user(556)));
+  await b.send(joinRequest(LEARNER));
+  const msgs = b.tg.sent();
+  assert.equal(msgs.length, 1);
+  assert.match(msgs[0].params.text, /Welcome to the channel, Aziza/);
+});
+
+test('/welcome: the owner sends a new message, sees a preview and saves it; formatting is kept', async () => {
+  const b = await configured();
+  await b.send(message(OWNER, '/welcome'));
+  assert.equal(b.tg.sent().length, 3); // label, current welcome, ask
+  assert.match(b.tg.last().params.text, /Send me the new welcome message/);
+
+  const custom = message(OWNER, 'Salom! Read my guide');
+  custom.message.entities = [{ type: 'text_link', offset: 8, length: 13, url: 'https://t.me/dilmurod_nazarmatov/5' }];
+  b.tg.reset();
+  await b.send(custom);
+  const preview = b.tg.sent()[1];
+  assert.equal(preview.params.text, 'Salom! Read my guide');
+  assert.deepEqual(preview.params.entities, custom.message.entities);
+  assert.equal(preview.params.parse_mode, undefined);
+  assert.equal(buttons(preview)[0].url, 'https://t.me/test_vocab_bot?start=welcome');
+  assert.equal(await getSetting(b.db, 'welcome_msg'), null); // not saved until confirmed
+
+  await b.send(callback(OWNER, 'wl:save'));
+  b.tg.reset();
+  await b.send(joinRequest(user(560)));
   const dm = b.tg.last();
-  assert.equal(dm.params.chat_id, 556);
-  assert.equal(buttons(dm)[0].url, 'https://t.me/test_vocab_bot?start=channel');
+  assert.equal(dm.params.chat_id, 560);
+  assert.equal(dm.params.text, 'Salom! Read my guide');
+  assert.deepEqual(dm.params.entities, custom.message.entities);
+
+  // Back to the default.
+  await b.send(callback(OWNER, 'wl:reset'));
+  assert.equal(await getSetting(b.db, 'welcome_msg'), null);
+});
+
+test('/welcome accepts a photo with a caption, and cancel keeps the old message', async () => {
+  const b = await configured();
+  await b.send(message(OWNER, '/welcome'));
+  const photo = message(OWNER, undefined);
+  delete photo.message.text;
+  photo.message.photo = [{ file_id: 'small' }, { file_id: 'big' }];
+  photo.message.caption = 'Welcome!';
+  photo.message.caption_entities = [{ type: 'bold', offset: 0, length: 8 }];
+  await b.send(photo);
+  const sent = b.tg.last('sendPhoto');
+  assert.equal(sent.params.photo, 'big');
+  assert.deepEqual(sent.params.caption_entities, [{ type: 'bold', offset: 0, length: 8 }]);
+  await b.send(callback(OWNER, 'wl:cancel'));
+  assert.equal(await getSetting(b.db, 'welcome_msg'), null);
+
+  await b.send(message(OWNER, '/welcome'));
+  await b.send(message(OWNER, '/cancel'));
+  await b.send(message(OWNER, 'just chatting'));
+  assert.match(b.tg.last().params.text, /Send \/start/);
+});
+
+test('only the owner can change the welcome message', async () => {
+  const b = await configured();
+  await b.send(message(LEARNER, '/welcome'));
+  assert.match(b.tg.last().params.text, /only for the bot's owner/);
+  await b.send(callback(LEARNER, 'wl:reset'));
+  assert.match(b.tg.last('answerCallbackQuery').params.text, /only for the bot's owner/);
 });
 
 test('join requests to other channels are left alone', async () => {

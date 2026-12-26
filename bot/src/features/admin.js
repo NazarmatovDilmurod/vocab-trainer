@@ -19,6 +19,7 @@ import {
 import { isAdmin, showAdminCommands } from '../context.js';
 import { isGoneError, isRateLimit } from '../telegram.js';
 import { channelChoiceKeyboard } from './channels.js';
+import welcomeFeature from './welcome.js';
 
 // Wraps a handler so only admins can use it.
 const adminOnly = (fn) => async (c, ev, user, match) => {
@@ -147,13 +148,14 @@ export async function processBroadcast(c, budget) {
 
 async function renderSettings(c) {
   const [s, chans] = await Promise.all([getSettings(c.db), listAdminChannels(c.db)]);
-  const welcomeOn = s.welcome_dm === '1';
+  const welcomeOn = s.welcome_dm !== '0';
   return {
     text: T.settings(s, chans),
     extra: kb(
       [{ text: '🔒 Must join for access', callback_data: 'set:req' }],
       [{ text: '✅ Auto-approve channel', callback_data: 'set:app' }],
       [{ text: `👋 Welcome message: ${welcomeOn ? 'on' : 'off'}`, callback_data: 'set:welcome' }],
+      [{ text: '✏️ Change the welcome message', callback_data: 'set:wtext' }],
     ),
   };
 }
@@ -184,9 +186,13 @@ async function onSettingsButton(c, cq, user, match) {
       { reply_markup: { inline_keyboard: rows } },
     );
   }
+  if (what === 'wtext') {
+    await c.tg.answerCallback(cq.id);
+    return welcomeFeature.commands.welcome(c, cq.message, user);
+  }
   if (what === 'welcome') {
     const s = await getSettings(c.db);
-    const next = s.welcome_dm === '1' ? '0' : '1';
+    const next = s.welcome_dm === '0' ? '1' : '0';
     await setSetting(c.db, 'welcome_dm', next);
     await c.tg.answerCallback(cq.id, next === '1' ? T.welcomeHelp : 'Welcome message off', next === '1');
   } else {
@@ -222,7 +228,7 @@ export default {
   },
   callbacks: [
     [/^bc:(send|cancel|stop):(\d+)$/, adminOnly(onBroadcastButton)],
-    [/^set:(menu|req|app|welcome)$/, adminOnly(onSettingsButton)],
+    [/^set:(menu|req|app|welcome|wtext)$/, adminOnly(onSettingsButton)],
     [/^ch:(req|app):(-?\d+|off)$/, adminOnly(onChannelChoice)],
   ],
 };
